@@ -8,7 +8,7 @@ COPY scripts ./scripts
 RUN npm ci
 
 COPY src ./src
-RUN npm run build
+RUN npm run build && npm run verify
 
 # Stage 2: Lightweight Nginx Alpine production image (no Node.js)
 FROM nginx:1.27-alpine AS production

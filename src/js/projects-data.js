@@ -15,12 +15,18 @@ window.PORTFOLIO_PROJECTS = [
       {
         "src": "/assets/images/project-sukku.jpg",
         "alt": "SUKKU Skullstudios 3D cyber-garment render and woven label detail",
-        "caption": "3D garment construction, illuminated trim, and Skullstudios woven brand label close-up"
+        "caption": "3D garment construction, illuminated trim, and Skullstudios woven brand label close-up",
+        "webp": "/assets/images/project-sukku.webp",
+        "width": 1280,
+        "height": 720
       },
       {
         "src": "/assets/images/project-sukku-showroom.jpg",
         "alt": "Skullstudios virtual glass-vitrine 3D retail showroom",
-        "caption": "Dual glass-vitrine virtual retail showroom environment (Skullstudios.in)"
+        "caption": "Dual glass-vitrine virtual retail showroom environment (Skullstudios.in)",
+        "webp": "/assets/images/project-sukku-showroom.webp",
+        "width": 1280,
+        "height": 720
       }
     ],
     "stack": [
@@ -39,7 +45,11 @@ window.PORTFOLIO_PROJECTS = [
     "primaryLabel": "M.Des Portfolio PDF",
     "primaryUrl": "https://drive.google.com/file/d/1u7UeZoAM3VdZY3-KqqwjEyEtvp03WvXS/view?usp=drive_link",
     "secondaryLabel": "Behance",
-    "secondaryUrl": "https://www.behance.net/gallery/156666479/Fashion-Design-Portfolio"
+    "secondaryUrl": "https://www.behance.net/gallery/156666479/Fashion-Design-Portfolio",
+    "webp": "/assets/images/project-sukku.webp",
+    "thumbWebp": "/assets/images/project-sukku-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
   },
   {
     "id": "ss24-streetwear-lineup",
@@ -57,12 +67,18 @@ window.PORTFOLIO_PROJECTS = [
       {
         "src": "/assets/images/project-streetwear.jpg",
         "alt": "Six-look SS24 digital streetwear lineup in CLO3D",
-        "caption": "Full 6-avatar SS24 digital streetwear & techwear collection lineup"
+        "caption": "Full 6-avatar SS24 digital streetwear & techwear collection lineup",
+        "webp": "/assets/images/project-streetwear.webp",
+        "width": 1280,
+        "height": 720
       },
       {
         "src": "/assets/images/project-streetwear-sketch.jpg",
         "alt": "Style SS-ADL-SS27 utility hoodie and cargo jogger flat technical sketch",
-        "caption": "Style SS-ADL-SS27 specification board with front & back technical flat sketches"
+        "caption": "Style SS-ADL-SS27 specification board with front & back technical flat sketches",
+        "webp": "/assets/images/project-streetwear-sketch.webp",
+        "width": 1280,
+        "height": 720
       }
     ],
     "stack": [
@@ -81,7 +97,11 @@ window.PORTFOLIO_PROJECTS = [
     "primaryLabel": "Behance Gallery",
     "primaryUrl": "https://www.behance.net/gallery/156666479/Fashion-Design-Portfolio",
     "secondaryLabel": "Drive PDF",
-    "secondaryUrl": "https://drive.google.com/file/d/1u7UeZoAM3VdZY3-KqqwjEyEtvp03WvXS/view?usp=drive_link"
+    "secondaryUrl": "https://drive.google.com/file/d/1u7UeZoAM3VdZY3-KqqwjEyEtvp03WvXS/view?usp=drive_link",
+    "webp": "/assets/images/project-streetwear.webp",
+    "thumbWebp": "/assets/images/project-streetwear-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
   },
   {
     "id": "kumbh-mela-confluence",
@@ -99,22 +119,34 @@ window.PORTFOLIO_PROJECTS = [
       {
         "src": "/assets/images/project-kumbh-mela.jpg",
         "alt": "Garment 3 studio shoot alongside original fashion illustration",
-        "caption": "Constructed studio ensemble paired with fashion illustration (Garment 3)"
+        "caption": "Constructed studio ensemble paired with fashion illustration (Garment 3)",
+        "webp": "/assets/images/project-kumbh-mela.webp",
+        "width": 1280,
+        "height": 720
       },
       {
         "src": "/assets/images/project-kumbh-lineup.jpg",
         "alt": "Six-look fashion illustration lineup for Kumbh Mela collection",
-        "caption": "Multi-look stylized fashion illustration lineup exploring prints and sheer layering"
+        "caption": "Multi-look stylized fashion illustration lineup exploring prints and sheer layering",
+        "webp": "/assets/images/project-kumbh-lineup.webp",
+        "width": 1280,
+        "height": 720
       },
       {
         "src": "/assets/images/project-kumbh-colors.jpg",
         "alt": "Pantone TCX color story board for Kumbh Mela",
-        "caption": "Pantone TCX color board: Blazing Yellow, Freesia, Persimmon Orange, Black Beauty"
+        "caption": "Pantone TCX color board: Blazing Yellow, Freesia, Persimmon Orange, Black Beauty",
+        "webp": "/assets/images/project-kumbh-colors.webp",
+        "width": 1280,
+        "height": 720
       },
       {
         "src": "/assets/images/project-kumbh-cover.jpg",
         "alt": "Clash of the Confluence Kumbh Mela concept artwork",
-        "caption": "Clash of the Confluence — opening mood and cultural concept visual"
+        "caption": "Clash of the Confluence — opening mood and cultural concept visual",
+        "webp": "/assets/images/project-kumbh-cover.webp",
+        "width": 1280,
+        "height": 720
       }
     ],
     "stack": [
@@ -133,7 +165,11 @@ window.PORTFOLIO_PROJECTS = [
     "primaryLabel": "View KUMBH-MELA",
     "primaryUrl": "https://www.behance.net/gallery/78154977/KUMBH-MELA",
     "secondaryLabel": "Drive PDF",
-    "secondaryUrl": "https://drive.google.com/file/d/1u7UeZoAM3VdZY3-KqqwjEyEtvp03WvXS/view?usp=drive_link"
+    "secondaryUrl": "https://drive.google.com/file/d/1u7UeZoAM3VdZY3-KqqwjEyEtvp03WvXS/view?usp=drive_link",
+    "webp": "/assets/images/project-kumbh-mela.webp",
+    "thumbWebp": "/assets/images/project-kumbh-mela-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
   },
   {
     "id": "clo3d-outerwear-simulation",
@@ -151,12 +187,18 @@ window.PORTFOLIO_PROJECTS = [
       {
         "src": "/assets/images/project-clo3d-outerwear.jpg",
         "alt": "CLO3D outerwear and plush coat 3D renders with pattern pieces",
-        "caption": "Double-layer overcoats with sheer vinyl sleeves and 2D pattern layout"
+        "caption": "Double-layer overcoats with sheer vinyl sleeves and 2D pattern layout",
+        "webp": "/assets/images/project-clo3d-outerwear.webp",
+        "width": 1280,
+        "height": 720
       },
       {
         "src": "/assets/images/project-clo3d-tunic.jpg",
         "alt": "CLO3D bell-sleeve knit tunic workspace and final plush render",
-        "caption": "CLO3D viewport sewing lines alongside plush bouclé bell-sleeve render"
+        "caption": "CLO3D viewport sewing lines alongside plush bouclé bell-sleeve render",
+        "webp": "/assets/images/project-clo3d-tunic.webp",
+        "width": 1280,
+        "height": 720
       }
     ],
     "stack": [
@@ -175,7 +217,11 @@ window.PORTFOLIO_PROJECTS = [
     "primaryLabel": "M.Des Portfolio PDF",
     "primaryUrl": "https://drive.google.com/file/d/1u7UeZoAM3VdZY3-KqqwjEyEtvp03WvXS/view?usp=drive_link",
     "secondaryLabel": "Behance",
-    "secondaryUrl": "https://www.behance.net/shubash"
+    "secondaryUrl": "https://www.behance.net/shubash",
+    "webp": "/assets/images/project-clo3d-outerwear.webp",
+    "thumbWebp": "/assets/images/project-clo3d-outerwear-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
   },
   {
     "id": "clouds-of-black-romance",
@@ -193,12 +239,18 @@ window.PORTFOLIO_PROJECTS = [
       {
         "src": "/assets/images/project-black-romance.jpg",
         "alt": "White CLO3D dress render side-by-side with physical draped garment",
-        "caption": "1:1 comparison: CLO3D digital muslin simulation vs. finished studio dress"
+        "caption": "1:1 comparison: CLO3D digital muslin simulation vs. finished studio dress",
+        "webp": "/assets/images/project-black-romance.webp",
+        "width": 1280,
+        "height": 720
       },
       {
         "src": "/assets/images/project-black-romance-board.jpg",
         "alt": "Clouds of Black Romance concept board, swatches, and flat sketch",
-        "caption": "Concept moodboard, fabric swatch palette, and asymmetrical dress flat sketch"
+        "caption": "Concept moodboard, fabric swatch palette, and asymmetrical dress flat sketch",
+        "webp": "/assets/images/project-black-romance-board.webp",
+        "width": 1280,
+        "height": 720
       }
     ],
     "stack": [
@@ -217,7 +269,11 @@ window.PORTFOLIO_PROJECTS = [
     "primaryLabel": "M.Des Portfolio PDF",
     "primaryUrl": "https://drive.google.com/file/d/1u7UeZoAM3VdZY3-KqqwjEyEtvp03WvXS/view?usp=drive_link",
     "secondaryLabel": "Behance",
-    "secondaryUrl": "https://www.behance.net/gallery/156666479/Fashion-Design-Portfolio"
+    "secondaryUrl": "https://www.behance.net/gallery/156666479/Fashion-Design-Portfolio",
+    "webp": "/assets/images/project-black-romance.webp",
+    "thumbWebp": "/assets/images/project-black-romance-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
   },
   {
     "id": "durga-puja-bihu-festival",
@@ -235,12 +291,18 @@ window.PORTFOLIO_PROJECTS = [
       {
         "src": "/assets/images/project-durga-bihu.jpg",
         "alt": "Durga Puja and Bihu Festival capsule title board",
-        "caption": "Festival capsule cover combining Durga idol craft and Assamese attire"
+        "caption": "Festival capsule cover combining Durga idol craft and Assamese attire",
+        "webp": "/assets/images/project-durga-bihu.webp",
+        "width": 1440,
+        "height": 1108
       },
       {
         "src": "/assets/images/project-durga-bihu-elements.jpg",
         "alt": "Durga Puja and Bihu traditional motifs and craft elements board",
-        "caption": "Element board: Gamosa borders, Mekhela Chador, laal-paar saree, and folk crafts"
+        "caption": "Element board: Gamosa borders, Mekhela Chador, laal-paar saree, and folk crafts",
+        "webp": "/assets/images/project-durga-bihu-elements.webp",
+        "width": 1440,
+        "height": 1113
       }
     ],
     "stack": [
@@ -259,7 +321,11 @@ window.PORTFOLIO_PROJECTS = [
     "primaryLabel": "M.Des Portfolio PDF",
     "primaryUrl": "https://drive.google.com/file/d/1u7UeZoAM3VdZY3-KqqwjEyEtvp03WvXS/view?usp=drive_link",
     "secondaryLabel": "Instagram",
-    "secondaryUrl": "https://www.instagram.com/_shubash_/"
+    "secondaryUrl": "https://www.instagram.com/_shubash_/",
+    "webp": "/assets/images/project-durga-bihu.webp",
+    "thumbWebp": "/assets/images/project-durga-bihu-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 554
   },
   {
     "id": "rupokar-turnto-tech",
@@ -271,13 +337,16 @@ window.PORTFOLIO_PROJECTS = [
     "role": "Product & Digital Platform Contributor",
     "deliverables": "Enterprise Multi-SaaS Cloud Platform (turnto.tech)",
     "summary": "Enterprise multi-SaaS cloud platform (turnto.tech) built for Jewelers, Goldsmith Karigars, Fashion Boutique Studios, and Festival Event Committees across Bangladesh, South Asia, GCC, and global markets.",
-    "image": "/assets/images/project-turnto.svg",
+    "image": "/assets/images/project-turnto.jpg",
     "imageAlt": "Rupokar Technologies Multi-SaaS Cloud Platform preview",
     "gallery": [
       {
-        "src": "/assets/images/project-turnto.svg",
-        "alt": "Rupokar Technologies enterprise multi-SaaS architecture diagram",
-        "caption": "Multi-tenant SaaS modules for Jewelers, Karigars, Fashion Boutique Studios & Committees"
+        "src": "/assets/images/project-turnto.jpg",
+        "alt": "Rupokar Technologies enterprise multi-SaaS architecture board",
+        "caption": "Multi-tenant SaaS modules for Jewelers, Karigars, Fashion Boutique Studios & Committees",
+        "webp": "/assets/images/project-turnto.webp",
+        "width": 1200,
+        "height": 750
       }
     ],
     "stack": [
@@ -296,7 +365,11 @@ window.PORTFOLIO_PROJECTS = [
     "primaryLabel": "Visit turnto.tech",
     "primaryUrl": "https://turnto.tech/",
     "secondaryLabel": "LinkedIn",
-    "secondaryUrl": "https://www.linkedin.com/in/designershubash/"
+    "secondaryUrl": "https://www.linkedin.com/in/designershubash/",
+    "webp": "/assets/images/project-turnto.webp",
+    "thumbWebp": "/assets/images/project-turnto-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 450
   },
   {
     "id": "sui-suto-bangladesh",
@@ -308,13 +381,16 @@ window.PORTFOLIO_PROJECTS = [
     "role": "Brand & Digital Storefront",
     "deliverables": "Web Storefront & Craft Storytelling (suisuto.com)",
     "summary": "Brand and digital storefront for Sui Suto Bangladesh (suisuto.com), celebrating contemporary fashion paired with needle-and-thread textile heritage.",
-    "image": "/assets/images/project-gridui.svg",
+    "image": "/assets/images/project-suisuto.jpg",
     "imageAlt": "Sui Suto Bangladesh fashion and textile brand preview",
     "gallery": [
       {
-        "src": "/assets/images/project-gridui.svg",
-        "alt": "Sui Suto Bangladesh textile and studio craft visual",
-        "caption": "Sui Suto Bangladesh — connecting traditional needlework with modern retail"
+        "src": "/assets/images/project-suisuto.jpg",
+        "alt": "Sui Suto Bangladesh textile and studio craft UI showcase",
+        "caption": "Sui Suto Bangladesh — connecting traditional needlework with modern retail",
+        "webp": "/assets/images/project-suisuto.webp",
+        "width": 1200,
+        "height": 750
       }
     ],
     "stack": [
@@ -333,7 +409,11 @@ window.PORTFOLIO_PROJECTS = [
     "primaryLabel": "Visit suisuto.com",
     "primaryUrl": "https://suisuto.com/",
     "secondaryLabel": "Behance",
-    "secondaryUrl": "https://www.behance.net/shubash"
+    "secondaryUrl": "https://www.behance.net/shubash",
+    "webp": "/assets/images/project-suisuto.webp",
+    "thumbWebp": "/assets/images/project-suisuto-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 450
   },
   {
     "id": "scholars-journal-publishing",
@@ -345,13 +425,16 @@ window.PORTFOLIO_PROJECTS = [
     "role": "Digital Publishing Platform",
     "deliverables": "Open-Access Academic Portal (scholarsjournal.net)",
     "summary": "Independent open-access academic publisher and scholarly journal platform (scholarsjournal.net) headquartered in Dhaka, Bangladesh.",
-    "image": "/assets/images/project-scholars.svg",
+    "image": "/assets/images/project-scholars.jpg",
     "imageAlt": "Scholars Journal Publishing House open-access platform preview",
     "gallery": [
       {
-        "src": "/assets/images/project-scholars.svg",
-        "alt": "Scholars Journal Publishing House portal architecture",
-        "caption": "Open-access editorial workflow and academic journal publishing portal"
+        "src": "/assets/images/project-scholars.jpg",
+        "alt": "Scholars Journal Publishing House portal UI showcase",
+        "caption": "Open-access editorial workflow and academic journal publishing portal",
+        "webp": "/assets/images/project-scholars.webp",
+        "width": 1200,
+        "height": 750
       }
     ],
     "stack": [
@@ -370,6 +453,10 @@ window.PORTFOLIO_PROJECTS = [
     "primaryLabel": "Visit scholarsjournal.net",
     "primaryUrl": "https://scholarsjournal.net/",
     "secondaryLabel": "Website",
-    "secondaryUrl": "https://shubash.me/"
+    "secondaryUrl": "https://shubash.me/",
+    "webp": "/assets/images/project-scholars.webp",
+    "thumbWebp": "/assets/images/project-scholars-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 450
   }
 ];

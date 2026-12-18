@@ -1,0 +1,161 @@
+{
+  "/assets/images/profile.jpg": {
+    "width": 480,
+    "height": 480,
+    "webp": "/assets/images/profile.webp",
+    "fallback": "/assets/images/profile.jpg"
+  },
+  "/assets/images/project-black-romance-board.jpg": {
+    "width": 1280,
+    "height": 720,
+    "webp": "/assets/images/project-black-romance-board.webp",
+    "fallback": "/assets/images/project-black-romance-board.jpg",
+    "thumbWebp": "/assets/images/project-black-romance-board-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
+  },
+  "/assets/images/project-black-romance.jpg": {
+    "width": 1280,
+    "height": 720,
+    "webp": "/assets/images/project-black-romance.webp",
+    "fallback": "/assets/images/project-black-romance.jpg",
+    "thumbWebp": "/assets/images/project-black-romance-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
+  },
+  "/assets/images/project-clo3d-outerwear.jpg": {
+    "width": 1280,
+    "height": 720,
+    "webp": "/assets/images/project-clo3d-outerwear.webp",
+    "fallback": "/assets/images/project-clo3d-outerwear.jpg",
+    "thumbWebp": "/assets/images/project-clo3d-outerwear-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
+  },
+  "/assets/images/project-clo3d-tunic.jpg": {
+    "width": 1280,
+    "height": 720,
+    "webp": "/assets/images/project-clo3d-tunic.webp",
+    "fallback": "/assets/images/project-clo3d-tunic.jpg",
+    "thumbWebp": "/assets/images/project-clo3d-tunic-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
+  },
+  "/assets/images/project-durga-bihu-elements.jpg": {
+    "width": 1440,
+    "height": 1113,
+    "webp": "/assets/images/project-durga-bihu-elements.webp",
+    "fallback": "/assets/images/project-durga-bihu-elements.jpg",
+    "thumbWebp": "/assets/images/project-durga-bihu-elements-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 556
+  },
+  "/assets/images/project-durga-bihu.jpg": {
+    "width": 1440,
+    "height": 1108,
+    "webp": "/assets/images/project-durga-bihu.webp",
+    "fallback": "/assets/images/project-durga-bihu.jpg",
+    "thumbWebp": "/assets/images/project-durga-bihu-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 554
+  },
+  "/assets/images/project-kumbh-colors.jpg": {
+    "width": 1280,
+    "height": 720,
+    "webp": "/assets/images/project-kumbh-colors.webp",
+    "fallback": "/assets/images/project-kumbh-colors.jpg",
+    "thumbWebp": "/assets/images/project-kumbh-colors-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
+  },
+  "/assets/images/project-kumbh-cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "webp": "/assets/images/project-kumbh-cover.webp",
+    "fallback": "/assets/images/project-kumbh-cover.jpg",
+    "thumbWebp": "/assets/images/project-kumbh-cover-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
+  },
+  "/assets/images/project-kumbh-lineup.jpg": {
+    "width": 1280,
+    "height": 720,
+    "webp": "/assets/images/project-kumbh-lineup.webp",
+    "fallback": "/assets/images/project-kumbh-lineup.jpg",
+    "thumbWebp": "/assets/images/project-kumbh-lineup-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
+  },
+  "/assets/images/project-kumbh-mela.jpg": {
+    "width": 1280,
+    "height": 720,
+    "webp": "/assets/images/project-kumbh-mela.webp",
+    "fallback": "/assets/images/project-kumbh-mela.jpg",
+    "thumbWebp": "/assets/images/project-kumbh-mela-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
+  },
+  "/assets/images/project-scholars.jpg": {
+    "width": 1200,
+    "height": 750,
+    "webp": "/assets/images/project-scholars.webp",
+    "fallback": "/assets/images/project-scholars.jpg",
+    "thumbWebp": "/assets/images/project-scholars-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 450
+  },
+  "/assets/images/project-streetwear-sketch.jpg": {
+    "width": 1280,
+    "height": 720,
+    "webp": "/assets/images/project-streetwear-sketch.webp",
+    "fallback": "/assets/images/project-streetwear-sketch.jpg",
+    "thumbWebp": "/assets/images/project-streetwear-sketch-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
+  },
+  "/assets/images/project-streetwear.jpg": {
+    "width": 1280,
+    "height": 720,
+    "webp": "/assets/images/project-streetwear.webp",
+    "fallback": "/assets/images/project-streetwear.jpg",
+    "thumbWebp": "/assets/images/project-streetwear-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
+  },
+  "/assets/images/project-suisuto.jpg": {
+    "width": 1200,
+    "height": 750,
+    "webp": "/assets/images/project-suisuto.webp",
+    "fallback": "/assets/images/project-suisuto.jpg",
+    "thumbWebp": "/assets/images/project-suisuto-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 450
+  },
+  "/assets/images/project-sukku-showroom.jpg": {
+    "width": 1280,
+    "height": 720,
+    "webp": "/assets/images/project-sukku-showroom.webp",
+    "fallback": "/assets/images/project-sukku-showroom.jpg",
+    "thumbWebp": "/assets/images/project-sukku-showroom-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
+  },
+  "/assets/images/project-sukku.jpg": {
+    "width": 1280,
+    "height": 720,
+    "webp": "/assets/images/project-sukku.webp",
+    "fallback": "/assets/images/project-sukku.jpg",
+    "thumbWebp": "/assets/images/project-sukku-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 405
+  },
+  "/assets/images/project-turnto.jpg": {
+    "width": 1200,
+    "height": 750,
+    "webp": "/assets/images/project-turnto.webp",
+    "fallback": "/assets/images/project-turnto.jpg",
+    "thumbWebp": "/assets/images/project-turnto-thumb.webp",
+    "thumbWidth": 720,
+    "thumbHeight": 450
+  }
+}

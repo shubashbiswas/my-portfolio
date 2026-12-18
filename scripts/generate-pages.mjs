@@ -1,8 +1,12 @@
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { PROJECTS } from "./projects-data.mjs";
 
 const srcDir = resolve(import.meta.dirname, "..", "src");
+const SITE_ORIGIN = "https://shubash.me";
+const IMAGE_MANIFEST = JSON.parse(
+  readFileSync(resolve(import.meta.dirname, "image-manifest.json"), "utf8")
+);
 
 function escapeHtml(value) {
   return String(value)
@@ -12,13 +16,54 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
-// Keep browser runtime data synced with the canonical project definitions
+function renderPicture(src, alt, options = {}) {
+  const {
+    loading = "lazy",
+    decoding = "async",
+    fetchpriority = "",
+    imgClass = "",
+    thumb = false,
+  } = options;
+  const meta = IMAGE_MANIFEST[src];
+  const width = thumb && meta?.thumbWidth ? meta.thumbWidth : meta?.width || 1280;
+  const height = thumb && meta?.thumbHeight ? meta.thumbHeight : meta?.height || 720;
+  const webpSrc = thumb && meta?.thumbWebp ? meta.thumbWebp : meta?.webp;
+  const priorityAttr = fetchpriority ? ` fetchpriority="${fetchpriority}"` : "";
+
+  const imgTag = `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" width="${width}" height="${height}" loading="${loading}" decoding="${decoding}"${priorityAttr} class="${escapeHtml(imgClass)}">`;
+  if (!webpSrc) {
+    return imgTag;
+  }
+  return `<picture><source srcset="${escapeHtml(webpSrc)}" type="image/webp">${imgTag}</picture>`;
+}
+
+const ENRICHED_PROJECTS = PROJECTS.map((project) => {
+  const imgMeta = IMAGE_MANIFEST[project.image] || {};
+  return {
+    ...project,
+    webp: imgMeta.webp || project.image,
+    thumbWebp: imgMeta.thumbWebp || imgMeta.webp || project.image,
+    thumbWidth: imgMeta.thumbWidth || imgMeta.width || 720,
+    thumbHeight: imgMeta.thumbHeight || imgMeta.height || 450,
+    gallery: (project.gallery || []).map((item) => {
+      const gMeta = IMAGE_MANIFEST[item.src] || {};
+      return {
+        ...item,
+        webp: gMeta.webp || item.src,
+        width: gMeta.width || 1280,
+        height: gMeta.height || 720,
+      };
+    }),
+  };
+});
+
+// Keep browser runtime data synced with the canonical & image-enriched project definitions
 writeFileSync(
   resolve(srcDir, "js/projects-data.js"),
-  `window.PORTFOLIO_PROJECTS = ${JSON.stringify(PROJECTS, null, 2)};\n`,
+  `window.PORTFOLIO_PROJECTS = ${JSON.stringify(ENRICHED_PROJECTS, null, 2)};\n`,
   "utf8"
 );
-console.log(`Generated src/js/projects-data.js (${PROJECTS.length} projects)`);
+console.log(`Generated src/js/projects-data.js (${ENRICHED_PROJECTS.length} projects)`);
 
 const NAV_ITEMS = [
   { id: "overview", label: "Overview", mobileLabel: "Overview", href: "/", num: "00" },
@@ -53,27 +98,126 @@ function renderNavLinkMobile(item) {
         >${item.mobileLabel}</a>`;
 }
 
-function renderPage({ id, title, description, content }) {
+function buildStructuredData({ id, routePath, title, description, project }) {
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Shubash Kumar Biswas",
+    url: `${SITE_ORIGIN}/`,
+    image: `${SITE_ORIGIN}/assets/images/profile.jpg`,
+    jobTitle: "Fashion & Textile Designer · 3D Garment Technologist",
+    email: "mailto:shubashkumar@live.com",
+    telephone: "+8801308058580",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Jhenaidah",
+      addressCountry: "BD",
+    },
+    knowsLanguage: ["Bengali", "English", "Hindi"],
+    sameAs: [
+      "https://www.behance.net/shubash",
+      "https://www.linkedin.com/in/designershubash/",
+      "https://www.instagram.com/_shubash_/",
+      "https://www.facebook.com/ShubashKrBiswas",
+      "https://turnto.tech/",
+      "https://suisuto.com/",
+      "https://scholarsjournal.net/",
+    ],
+  };
+
+  if (project) {
+    return JSON.stringify([
+      person,
+      {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        name: project.title,
+        description: project.summary,
+        url: `${SITE_ORIGIN}${routePath}`,
+        image: `${SITE_ORIGIN}${project.image}`,
+        dateCreated: project.year,
+        creator: { "@type": "Person", name: "Shubash Kumar Biswas" },
+        keywords: project.stack.join(", "),
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: "Projects", item: `${SITE_ORIGIN}/projects/` },
+          { "@type": "ListItem", position: 3, name: project.title, item: `${SITE_ORIGIN}${routePath}` },
+        ],
+      },
+    ]).replace(/<\//g, "<\\/");
+  }
+
+  return JSON.stringify([
+    person,
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "Shubash Kumar Biswas Portfolio",
+      url: `${SITE_ORIGIN}/`,
+      description,
+      inLanguage: "en",
+      mainEntityOfPage: `${SITE_ORIGIN}${routePath}`,
+    },
+  ]).replace(/<\//g, "<\\/");
+}
+
+function renderPage({
+  id,
+  file = "index.html",
+  title,
+  description,
+  content,
+  ogImage = "/assets/images/og-card.png",
+  noindex = false,
+  project = null,
+}) {
   const desktopNav = NAV_ITEMS.map((item) => renderNavLinkDesktop(item)).join("\n");
   const mobileNav = NAV_ITEMS.map((item) => renderNavLinkMobile(item)).join("\n");
+  const routePath =
+    file === "index.html"
+      ? "/"
+      : file.endsWith("/index.html")
+        ? `/${file.slice(0, -"index.html".length)}`
+        : `/${file}`;
+  const canonicalUrl = `${SITE_ORIGIN}${routePath}`;
+  const absoluteOgImage = ogImage.startsWith("http") ? ogImage : `${SITE_ORIGIN}${ogImage}`;
+  const robotsMeta = noindex ? `\n  <meta name="robots" content="noindex, follow">` : "";
+  const jsonLd = buildStructuredData({ id, routePath, title, description, project });
 
   return `<!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title}</title>
-  <meta name="description" content="${description}">
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}">${robotsMeta}
   <meta name="theme-color" content="#0B0D10">
+  <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="${title}">
-  <meta property="og:description" content="${description}">
-  <meta property="og:image" content="/assets/images/avatar.svg">
+  <meta property="og:site_name" content="shubash.me — Shubash Kumar Biswas">
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
+  <meta property="og:title" content="${escapeHtml(title)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:image" content="${escapeHtml(absoluteOgImage)}">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(title)}">
+  <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image" content="${escapeHtml(absoluteOgImage)}">
 
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jetbrains-mono-latin.woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
 
+  <script type="application/ld+json">${jsonLd}</script>
   <!-- Synchronous theme initialization before first paint to prevent FOUC -->
   <script src="/js/theme-init.js"></script>
   <!-- Register shared project data & Alpine components before Alpine initializes -->
@@ -84,7 +228,7 @@ function renderPage({ id, title, description, content }) {
 <body
   data-page="${id}"
   x-data="portfolioApp()"
-  @keydown.escape.window="mobileMenuOpen = false; quickMenuOpen = false"
+  @keydown.window="handleGlobalKeydown($event)"
   class="min-h-screen w-full overflow-x-hidden bg-zinc-50 text-zinc-900 dark:bg-[#0B0D10] dark:text-zinc-100 selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300 transition-colors duration-200"
 >
   <a
@@ -108,6 +252,17 @@ function renderPage({ id, title, description, content }) {
       </a>
 
       <div class="flex items-center gap-2">
+        <button
+          type="button"
+          @click="openPalette($el)"
+          aria-label="Open quick search"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+        </button>
+
         <button
           type="button"
           @click="toggleTheme()"
@@ -206,13 +361,10 @@ ${mobileNav}
 
         <div class="rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-zinc-800 dark:bg-[#11141A]">
           <div class="flex items-center gap-3">
-            <img
-              src="/assets/images/profile.jpg"
-              alt="Shubash Kumar Biswas portrait"
-              width="48"
-              height="48"
-              class="h-11 w-11 rounded-lg border border-zinc-200 object-cover object-top dark:border-zinc-800"
-            >
+            ${renderPicture("/assets/images/profile.jpg", "Shubash Kumar Biswas portrait", {
+              loading: "eager",
+              imgClass: "h-11 w-11 rounded-lg border border-zinc-200 object-cover object-top dark:border-zinc-800",
+            })}
             <div class="min-w-0">
               <p class="truncate text-sm font-semibold text-zinc-950 dark:text-white">Shubash Kumar Biswas</p>
               <p class="truncate font-mono text-[11px] text-zinc-500">Fashion &amp; Textile Designer</p>
@@ -226,6 +378,21 @@ ${mobileNav}
             <span class="truncate">BANGLADESH · CLO3D &amp; TEXTILES</span>
           </div>
         </div>
+
+        <button
+          type="button"
+          @click="openPalette($el)"
+          aria-label="Search projects, skills, and pages (Ctrl+K)"
+          class="flex w-full items-center justify-between rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-500 hover:border-zinc-300 hover:text-zinc-800 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-200 transition-colors"
+        >
+          <span class="inline-flex items-center gap-2">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <span>Quick Search...</span>
+          </span>
+          <kbd class="rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">⌘K</kbd>
+        </button>
 
         <nav aria-label="Primary navigation" class="space-y-1">
 ${desktopNav}
@@ -395,6 +562,142 @@ ${content}
     </div>
   </div>
 
+  <!-- Quick Search Command Palette Modal (Ctrl/Cmd + K) -->
+  <div
+    x-show="paletteOpen"
+    x-cloak
+    data-no-print
+    role="dialog"
+    aria-modal="true"
+    aria-label="Quick search command palette"
+    @click.self="closePalette()"
+    class="fixed inset-0 z-50 flex items-start justify-center bg-zinc-950/75 px-4 pt-16 sm:pt-24 backdrop-blur-sm"
+  >
+    <div class="w-full max-w-xl overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-[#11141A]">
+      <div class="flex items-center gap-3 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
+        <svg class="h-4 w-4 shrink-0 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+        <input
+          id="command-palette-input"
+          type="search"
+          x-model="paletteQuery"
+          @input="paletteIndex = 0"
+          placeholder="Search projects, CLO3D, textiles, pages, actions..."
+          aria-label="Search portfolio"
+          class="w-full bg-transparent text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100"
+        >
+        <button
+          type="button"
+          @click="closePalette()"
+          class="rounded-md border border-zinc-200 px-2 py-0.5 font-mono text-[11px] text-zinc-500 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-400 dark:hover:text-white"
+        >ESC</button>
+      </div>
+
+      <ul role="listbox" class="max-h-96 overflow-y-auto p-2">
+        <template x-if="paletteResults.length === 0">
+          <li class="px-4 py-8 text-center font-mono text-xs text-zinc-500">No matching projects, skills, or routes.</li>
+        </template>
+
+        <template x-for="(item, idx) in paletteResults" :key="item.id">
+          <li>
+            <button
+              type="button"
+              role="option"
+              :aria-selected="(paletteIndex === idx).toString()"
+              @mouseenter="paletteIndex = idx"
+              @click="executePaletteItem(item)"
+              :class="paletteIndex === idx ? 'bg-emerald-500/10 text-zinc-950 dark:text-white' : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/60'"
+              class="flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors"
+            >
+              <div class="min-w-0">
+                <p class="truncate text-sm font-medium" x-text="item.title"></p>
+                <p class="truncate text-xs text-zinc-500 dark:text-zinc-400" x-text="item.subtitle"></p>
+              </div>
+              <span class="shrink-0 rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[10px] uppercase text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400" x-text="item.kind"></span>
+            </button>
+          </li>
+        </template>
+      </ul>
+
+      <div class="flex items-center justify-between border-t border-zinc-200 px-4 py-2.5 font-mono text-[11px] text-zinc-500 dark:border-zinc-800">
+        <span>↑↓ Navigate · ↵ Open</span>
+        <span>shubash.me Quick Finder</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lookbook Plate Lightbox & Zoom Modal -->
+  <div
+    x-show="lightboxOpen"
+    x-cloak
+    data-no-print
+    role="dialog"
+    aria-modal="true"
+    :aria-label="lightboxProjectTitle ? lightboxProjectTitle + ' plate viewer' : 'Lookbook viewer'"
+    @click.self="closeLightbox()"
+    class="fixed inset-0 z-50 flex flex-col justify-between bg-zinc-950/95 p-4 sm:p-6 backdrop-blur-md"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-3 text-white">
+      <div class="min-w-0">
+        <p class="truncate font-mono text-xs text-emerald-400" x-text="(lightboxIndex + 1) + ' / ' + lightboxItems.length + ' · ' + lightboxProjectTitle"></p>
+        <p class="truncate text-sm text-zinc-300" x-text="activeLightboxItem ? activeLightboxItem.caption : ''"></p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          @click="toggleLightboxZoom()"
+          class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 font-mono text-xs text-zinc-200 hover:border-emerald-500 hover:text-white transition-colors"
+          x-text="lightboxZoomed ? 'Zoom 1.75x ✓' : 'Zoom 1x'"
+        >Zoom 1x</button>
+        <button
+          id="lightbox-close-btn"
+          type="button"
+          @click="closeLightbox()"
+          aria-label="Close plate viewer"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-zinc-500 hover:text-white"
+        >✕</button>
+      </div>
+    </div>
+
+    <div class="relative my-4 flex flex-1 items-center justify-center overflow-auto">
+      <template x-if="lightboxItems.length > 1">
+        <button
+          type="button"
+          @click="prevLightboxSlide()"
+          aria-label="Previous plate"
+          class="fixed left-4 top-1/2 z-10 -translate-y-1/2 rounded-xl border border-zinc-700 bg-zinc-900/90 px-3 py-2 font-mono text-sm text-white hover:border-emerald-500"
+        >←</button>
+      </template>
+
+      <template x-if="activeLightboxItem">
+        <picture @click="toggleLightboxZoom()" :class="lightboxZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'" class="flex max-h-full max-w-full items-center justify-center">
+          <source :srcset="activeLightboxItem.webp || activeLightboxItem.src" type="image/webp">
+          <img
+            :src="activeLightboxItem.src"
+            :alt="activeLightboxItem.alt"
+            :class="lightboxZoomed ? 'max-h-none max-w-none w-[140vw] sm:w-[115vw]' : 'max-h-[78vh] max-w-[92vw]'"
+            class="rounded-xl border border-zinc-800 object-contain shadow-2xl transition-all duration-200"
+          >
+        </picture>
+      </template>
+
+      <template x-if="lightboxItems.length > 1">
+        <button
+          type="button"
+          @click="nextLightboxSlide()"
+          aria-label="Next plate"
+          class="fixed right-4 top-1/2 z-10 -translate-y-1/2 rounded-xl border border-zinc-700 bg-zinc-900/90 px-3 py-2 font-mono text-sm text-white hover:border-emerald-500"
+        >→</button>
+      </template>
+    </div>
+
+    <div class="text-center font-mono text-[11px] text-zinc-400">
+      Click image or press Z to zoom · ← → to switch plates · ESC to close
+    </div>
+  </div>
+
   <!-- Floating Back-to-Top Button -->
   <button
     type="button"
@@ -524,14 +827,11 @@ const PAGES = [
               </div>
 
               <div class="my-6 flex justify-center">
-                <img
-                  src="/assets/images/profile.jpg"
-                  alt="Studio portrait of Shubash Kumar Biswas"
-                  width="600"
-                  height="600"
-                  fetchpriority="high"
-                  class="aspect-square w-full max-w-[260px] rounded-2xl border border-zinc-200 bg-white object-cover object-top dark:border-zinc-800"
-                >
+                ${renderPicture("/assets/images/profile.jpg", "Studio portrait of Shubash Kumar Biswas", {
+                  loading: "eager",
+                  fetchpriority: "high",
+                  imgClass: "aspect-square w-full max-w-[260px] rounded-2xl border border-zinc-200 bg-white object-cover object-top dark:border-zinc-800",
+                })}
               </div>
 
               <dl class="grid grid-cols-2 gap-3 border-t border-zinc-200 pt-4 font-mono text-xs dark:border-zinc-800">
@@ -711,15 +1011,11 @@ ${PROJECTS.filter((p) =>
   .map(
     (project) => `            <article class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-[#11141A] dark:hover:border-zinc-700">
               <a href="${escapeHtml(project.pageUrl)}" class="block overflow-hidden border-b border-zinc-200 bg-zinc-950 dark:border-zinc-800">
-                <img
-                  src="${escapeHtml(project.image)}"
-                  alt="${escapeHtml(project.imageAlt)}"
-                  width="800"
-                  height="500"
-                  loading="lazy"
-                  decoding="async"
-                  class="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
-                >
+                ${renderPicture(project.image, project.imageAlt, {
+                  thumb: true,
+                  loading: "lazy",
+                  imgClass: "aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none",
+                })}
               </a>
               <div class="flex flex-1 flex-col justify-between p-5">
                 <div>
@@ -1175,15 +1471,18 @@ ${PROJECTS.filter((p) =>
                     : 'border-b'"
                   class="block overflow-hidden border-zinc-200 bg-zinc-950 dark:border-zinc-800"
                 >
-                  <img
-                    :src="project.image"
-                    :alt="project.imageAlt"
-                    width="800"
-                    height="500"
-                    loading="lazy"
-                    decoding="async"
-                    class="h-full w-full aspect-[16/10] object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
-                  >
+                  <picture>
+                    <source :srcset="project.thumbWebp || project.webp || project.image" type="image/webp">
+                    <img
+                      :src="project.image"
+                      :alt="project.imageAlt"
+                      :width="project.thumbWidth || 720"
+                      :height="project.thumbHeight || 450"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full aspect-[16/10] object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
+                    >
+                  </picture>
                 </a>
 
                 <div
@@ -1530,6 +1829,15 @@ ${PROJECTS.filter((p) =>
                     <span>Download CV (.PDF)</span>
                   </a>
 
+                  <button
+                    type="button"
+                    data-no-print
+                    @click="printCurrentPage()"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors"
+                  >
+                    <span>Print / Save A4 View</span>
+                  </button>
+
                   <a
                     href="https://drive.google.com/file/d/1u7UeZoAM3VdZY3-KqqwjEyEtvp03WvXS/view?usp=drive_link"
                     target="_blank"
@@ -1711,17 +2019,21 @@ function renderProjectDetailPage(project, index, allProjects) {
   const galleryHtml = galleryItems
     .map(
       (item, idx) => `            <figure class="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#11141A]">
-              <div class="overflow-hidden border-b border-zinc-200 bg-zinc-950 dark:border-zinc-800">
-                <img
-                  src="${escapeHtml(item.src)}"
-                  alt="${escapeHtml(item.alt)}"
-                  width="1280"
-                  height="720"
-                  loading="${idx === 0 ? "eager" : "lazy"}"
-                  decoding="async"
-                  class="w-full aspect-[16/10] object-cover object-top"
-                >
-              </div>
+              <button
+                type="button"
+                @click="openProjectPlate('${escapeHtml(project.id)}', ${idx}, $el)"
+                aria-label="Inspect plate ${idx + 1}: ${escapeHtml(item.caption)}"
+                class="group relative block w-full overflow-hidden border-b border-zinc-200 bg-zinc-950 text-left focus:outline-none dark:border-zinc-800"
+              >
+                ${renderPicture(item.src, item.alt, {
+                  loading: idx === 0 ? "eager" : "lazy",
+                  imgClass: "w-full aspect-[16/10] object-cover object-top transition-transform duration-300 group-hover:scale-[1.015] motion-reduce:transform-none",
+                })}
+                <span class="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-zinc-700/80 bg-zinc-950/85 px-2.5 py-1 font-mono text-[11px] text-zinc-100 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span>Inspect / Zoom</span>
+                  <span aria-hidden="true">↗</span>
+                </span>
+              </button>
               <figcaption class="px-5 py-3.5 font-mono text-xs text-zinc-600 dark:text-zinc-400">
                 <span class="text-emerald-600 dark:text-emerald-400">[0${idx + 1}]</span> ${escapeHtml(item.caption)}
               </figcaption>
@@ -1780,6 +2092,14 @@ function renderProjectDetailPage(project, index, allProjects) {
                   <span>${escapeHtml(project.secondaryLabel)}</span>
                   <span aria-hidden="true">↗</span>
                 </a>
+                <button
+                  type="button"
+                  data-no-print
+                  @click="copyToClipboard('${SITE_ORIGIN}${escapeHtml(project.pageUrl)}', 'Case study link')"
+                  class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-3 font-mono text-xs font-medium text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-[#11141A] dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors"
+                >
+                  <span x-text="copiedText === '${SITE_ORIGIN}${escapeHtml(project.pageUrl)}' ? 'Link Copied ✓' : 'Copy Link'">Copy Link</span>
+                </button>
               </div>
             </div>
 
@@ -1857,15 +2177,18 @@ ${galleryHtml}
 
   return renderPage({
     id: "projects",
+    file: `projects/${project.id}/index.html`,
     title: `${project.title} — Shubash Kumar Biswas`,
     description: project.summary,
+    ogImage: project.image,
+    project,
     content,
   });
 }
 
-// Remove legacy flat HTML files in src/ (except src/index.html)
+// Remove legacy flat HTML files in src/ (except src/index.html and src/404.html)
 for (const entry of readdirSync(srcDir)) {
-  if (entry.endsWith(".html") && entry !== "index.html") {
+  if (entry.endsWith(".html") && entry !== "index.html" && entry !== "404.html") {
     rmSync(resolve(srcDir, entry), { force: true });
   }
 }
@@ -1877,10 +2200,74 @@ for (const page of PAGES) {
   console.log(`Generated src/${page.file}`);
 }
 
-PROJECTS.forEach((project, idx) => {
+ENRICHED_PROJECTS.forEach((project, idx) => {
   const relFile = `projects/${project.id}/index.html`;
   const outPath = resolve(srcDir, relFile);
   mkdirSync(dirname(outPath), { recursive: true });
-  writeFileSync(outPath, renderProjectDetailPage(project, idx, PROJECTS), "utf8");
+  writeFileSync(outPath, renderProjectDetailPage(project, idx, ENRICHED_PROJECTS), "utf8");
   console.log(`Generated src/${relFile}`);
 });
+
+// Generate custom 404.html
+const notFoundHtml = renderPage({
+  id: "not-found",
+  file: "404.html",
+  title: "404 Page Not Found — Shubash Kumar Biswas",
+  description: "The requested portfolio page or case study could not be found.",
+  noindex: true,
+  content: `        <section class="relative overflow-hidden border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <div class="pointer-events-none absolute inset-0 bg-grid-pattern [mask-image:radial-gradient(ellipse_90%_80%_at_70%_20%,#000_45%,transparent_100%)]" aria-hidden="true"></div>
+          <div class="relative px-6 py-20 sm:px-10 sm:py-28 xl:px-12 dark:bg-[#0B0D10]/70">
+            <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">ERROR · 404</p>
+            <h1 class="mt-3 text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl dark:text-white">
+              Route not found on shubash.me
+            </h1>
+            <p class="mt-4 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+              The page or case study URL you requested does not exist or may have moved. Jump back to the full overview or open Quick Search (<kbd class="font-mono text-xs">⌘K</kbd>).
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="/" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 transition-colors">
+                <span>Back to Overview</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="/projects/" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-[#11141A] dark:text-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                <span>Browse Projects</span>
+              </a>
+              <button type="button" @click="openPalette($el)" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-3 font-mono text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-[#11141A] dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors">
+                <span>Quick Search (⌘K)</span>
+              </button>
+            </div>
+          </div>
+        </section>`,
+});
+writeFileSync(resolve(srcDir, "404.html"), notFoundHtml, "utf8");
+console.log("Generated src/404.html");
+
+// Generate sitemap.xml and robots.txt for shubash.me
+const todayIso = new Date().toISOString().slice(0, 10);
+const allRoutes = [
+  ...PAGES.map((p) => (p.file === "index.html" ? "/" : `/${p.file.slice(0, -"index.html".length)}`)),
+  ...ENRICHED_PROJECTS.map((p) => p.pageUrl),
+];
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${allRoutes
+  .map(
+    (route) => `  <url>
+    <loc>${SITE_ORIGIN}${route}</loc>
+    <lastmod>${todayIso}</lastmod>
+  </url>`
+  )
+  .join("\n")}
+</urlset>
+`;
+writeFileSync(resolve(srcDir, "sitemap.xml"), sitemapXml, "utf8");
+console.log(`Generated src/sitemap.xml (${allRoutes.length} routes)`);
+
+const robotsTxt = `User-agent: *
+Allow: /
+
+Sitemap: ${SITE_ORIGIN}/sitemap.xml
+`;
+writeFileSync(resolve(srcDir, "robots.txt"), robotsTxt, "utf8");
+console.log("Generated src/robots.txt");

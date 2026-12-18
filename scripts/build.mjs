@@ -8,8 +8,14 @@ const distDir = resolve(rootDir, "dist");
 rmSync(distDir, { recursive: true, force: true });
 mkdirSync(resolve(distDir, "css"), { recursive: true });
 
-// Copy root index.html, static js/assets, and all route directories (about/, projects/, etc.)
-cpSync(resolve(srcDir, "index.html"), resolve(distDir, "index.html"));
+// Copy root HTML, manifest, SEO files, static js/assets, and route folders
+for (const rootFile of ["index.html", "404.html", "sitemap.xml", "robots.txt", "site.webmanifest"]) {
+  const srcPath = resolve(srcDir, rootFile);
+  if (existsSync(srcPath)) {
+    cpSync(srcPath, resolve(distDir, rootFile));
+  }
+}
+
 cpSync(resolve(srcDir, "js"), resolve(distDir, "js"), { recursive: true });
 cpSync(resolve(srcDir, "assets"), resolve(distDir, "assets"), { recursive: true });
 
@@ -25,4 +31,6 @@ for (const dir of routeDirs) {
 
 const cvPath = resolve(distDir, "assets/files/my-cv.pdf");
 const cvSize = statSync(cvPath).size;
-console.log(`Copied index.html + ${routeDirs.length} route folders (${routeDirs.join(", ")}) and assets to dist/ (CV PDF: ${cvSize} bytes)`);
+console.log(
+  `Copied index.html, 404.html, SEO files + ${routeDirs.length} route folders (${routeDirs.join(", ")}) and assets to dist/ (CV PDF: ${cvSize} bytes)`
+);

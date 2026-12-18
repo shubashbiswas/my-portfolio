@@ -254,12 +254,12 @@ export const PROJECTS = [
     deliverables: "Enterprise Multi-SaaS Cloud Platform (turnto.tech)",
     summary:
       "Enterprise multi-SaaS cloud platform (turnto.tech) built for Jewelers, Goldsmith Karigars, Fashion Boutique Studios, and Festival Event Committees across Bangladesh, South Asia, GCC, and global markets.",
-    image: "/assets/images/project-turnto.svg",
+    image: "/assets/images/project-turnto.jpg",
     imageAlt: "Rupokar Technologies Multi-SaaS Cloud Platform preview",
     gallery: [
       {
-        src: "/assets/images/project-turnto.svg",
-        alt: "Rupokar Technologies enterprise multi-SaaS architecture diagram",
+        src: "/assets/images/project-turnto.jpg",
+        alt: "Rupokar Technologies enterprise multi-SaaS architecture board",
         caption: "Multi-tenant SaaS modules for Jewelers, Karigars, Fashion Boutique Studios & Committees",
       },
     ],
@@ -288,12 +288,12 @@ export const PROJECTS = [
     deliverables: "Web Storefront & Craft Storytelling (suisuto.com)",
     summary:
       "Brand and digital storefront for Sui Suto Bangladesh (suisuto.com), celebrating contemporary fashion paired with needle-and-thread textile heritage.",
-    image: "/assets/images/project-gridui.svg",
+    image: "/assets/images/project-suisuto.jpg",
     imageAlt: "Sui Suto Bangladesh fashion and textile brand preview",
     gallery: [
       {
-        src: "/assets/images/project-gridui.svg",
-        alt: "Sui Suto Bangladesh textile and studio craft visual",
+        src: "/assets/images/project-suisuto.jpg",
+        alt: "Sui Suto Bangladesh textile and studio craft UI showcase",
         caption: "Sui Suto Bangladesh — connecting traditional needlework with modern retail",
       },
     ],
@@ -322,12 +322,12 @@ export const PROJECTS = [
     deliverables: "Open-Access Academic Portal (scholarsjournal.net)",
     summary:
       "Independent open-access academic publisher and scholarly journal platform (scholarsjournal.net) headquartered in Dhaka, Bangladesh.",
-    image: "/assets/images/project-scholars.svg",
+    image: "/assets/images/project-scholars.jpg",
     imageAlt: "Scholars Journal Publishing House open-access platform preview",
     gallery: [
       {
-        src: "/assets/images/project-scholars.svg",
-        alt: "Scholars Journal Publishing House portal architecture",
+        src: "/assets/images/project-scholars.jpg",
+        alt: "Scholars Journal Publishing House portal UI showcase",
         caption: "Open-access editorial workflow and academic journal publishing portal",
       },
     ],

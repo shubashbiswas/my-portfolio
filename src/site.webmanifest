@@ -1,0 +1,21 @@
+{
+  "name": "Shubash Kumar Biswas — Portfolio",
+  "short_name": "shubash.me",
+  "description": "Fashion & Textile Designer, 3D Garment Technologist (CLO3D), and Multi-SaaS Digital Platform Contributor.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0D10",
+  "theme_color": "#0B0D10",
+  "icons": [
+    {
+      "src": "/assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

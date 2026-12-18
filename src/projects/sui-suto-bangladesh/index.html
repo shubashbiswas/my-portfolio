@@ -6,15 +6,28 @@
   <title>Sui Suto Bangladesh — Shubash Kumar Biswas</title>
   <meta name="description" content="Brand and digital storefront for Sui Suto Bangladesh (suisuto.com), celebrating contemporary fashion paired with needle-and-thread textile heritage.">
   <meta name="theme-color" content="#0B0D10">
+  <link rel="canonical" href="https://shubash.me/projects/sui-suto-bangladesh/">
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="shubash.me — Shubash Kumar Biswas">
+  <meta property="og:url" content="https://shubash.me/projects/sui-suto-bangladesh/">
   <meta property="og:title" content="Sui Suto Bangladesh — Shubash Kumar Biswas">
   <meta property="og:description" content="Brand and digital storefront for Sui Suto Bangladesh (suisuto.com), celebrating contemporary fashion paired with needle-and-thread textile heritage.">
-  <meta property="og:image" content="/assets/images/avatar.svg">
+  <meta property="og:image" content="https://shubash.me/assets/images/project-suisuto.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sui Suto Bangladesh — Shubash Kumar Biswas">
+  <meta name="twitter:description" content="Brand and digital storefront for Sui Suto Bangladesh (suisuto.com), celebrating contemporary fashion paired with needle-and-thread textile heritage.">
+  <meta name="twitter:image" content="https://shubash.me/assets/images/project-suisuto.jpg">
 
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jetbrains-mono-latin.woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
 
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Person","name":"Shubash Kumar Biswas","url":"https://shubash.me/","image":"https://shubash.me/assets/images/profile.jpg","jobTitle":"Fashion & Textile Designer · 3D Garment Technologist","email":"mailto:shubashkumar@live.com","telephone":"+8801308058580","address":{"@type":"PostalAddress","addressLocality":"Jhenaidah","addressCountry":"BD"},"knowsLanguage":["Bengali","English","Hindi"],"sameAs":["https://www.behance.net/shubash","https://www.linkedin.com/in/designershubash/","https://www.instagram.com/_shubash_/","https://www.facebook.com/ShubashKrBiswas","https://turnto.tech/","https://suisuto.com/","https://scholarsjournal.net/"]},{"@context":"https://schema.org","@type":"CreativeWork","name":"Sui Suto Bangladesh","description":"Brand and digital storefront for Sui Suto Bangladesh (suisuto.com), celebrating contemporary fashion paired with needle-and-thread textile heritage.","url":"https://shubash.me/projects/sui-suto-bangladesh/","image":"https://shubash.me/assets/images/project-suisuto.jpg","dateCreated":"Live","creator":{"@type":"Person","name":"Shubash Kumar Biswas"},"keywords":"Fashion Brand, Textile Craft, Digital Storefront, Creative Direction"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://shubash.me/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://shubash.me/projects/"},{"@type":"ListItem","position":3,"name":"Sui Suto Bangladesh","item":"https://shubash.me/projects/sui-suto-bangladesh/"}]}]</script>
   <!-- Synchronous theme initialization before first paint to prevent FOUC -->
   <script src="/js/theme-init.js"></script>
   <!-- Register shared project data & Alpine components before Alpine initializes -->
@@ -25,7 +38,7 @@
 <body
   data-page="projects"
   x-data="portfolioApp()"
-  @keydown.escape.window="mobileMenuOpen = false; quickMenuOpen = false"
+  @keydown.window="handleGlobalKeydown($event)"
   class="min-h-screen w-full overflow-x-hidden bg-zinc-50 text-zinc-900 dark:bg-[#0B0D10] dark:text-zinc-100 selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300 transition-colors duration-200"
 >
   <a
@@ -49,6 +62,17 @@
       </a>
 
       <div class="flex items-center gap-2">
+        <button
+          type="button"
+          @click="openPalette($el)"
+          aria-label="Open quick search"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+        </button>
+
         <button
           type="button"
           @click="toggleTheme()"
@@ -202,13 +226,7 @@
 
         <div class="rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-zinc-800 dark:bg-[#11141A]">
           <div class="flex items-center gap-3">
-            <img
-              src="/assets/images/profile.jpg"
-              alt="Shubash Kumar Biswas portrait"
-              width="48"
-              height="48"
-              class="h-11 w-11 rounded-lg border border-zinc-200 object-cover object-top dark:border-zinc-800"
-            >
+            <picture><source srcset="/assets/images/profile.webp" type="image/webp"><img src="/assets/images/profile.jpg" alt="Shubash Kumar Biswas portrait" width="480" height="480" loading="eager" decoding="async" class="h-11 w-11 rounded-lg border border-zinc-200 object-cover object-top dark:border-zinc-800"></picture>
             <div class="min-w-0">
               <p class="truncate text-sm font-semibold text-zinc-950 dark:text-white">Shubash Kumar Biswas</p>
               <p class="truncate font-mono text-[11px] text-zinc-500">Fashion &amp; Textile Designer</p>
@@ -222,6 +240,21 @@
             <span class="truncate">BANGLADESH · CLO3D &amp; TEXTILES</span>
           </div>
         </div>
+
+        <button
+          type="button"
+          @click="openPalette($el)"
+          aria-label="Search projects, skills, and pages (Ctrl+K)"
+          class="flex w-full items-center justify-between rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-500 hover:border-zinc-300 hover:text-zinc-800 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-200 transition-colors"
+        >
+          <span class="inline-flex items-center gap-2">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <span>Quick Search...</span>
+          </span>
+          <kbd class="rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">⌘K</kbd>
+        </button>
 
         <nav aria-label="Primary navigation" class="space-y-1">
           <a
@@ -480,6 +513,14 @@
                   <span>Behance</span>
                   <span aria-hidden="true">↗</span>
                 </a>
+                <button
+                  type="button"
+                  data-no-print
+                  @click="copyToClipboard('https://shubash.me/projects/sui-suto-bangladesh/', 'Case study link')"
+                  class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-3 font-mono text-xs font-medium text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-[#11141A] dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors"
+                >
+                  <span x-text="copiedText === 'https://shubash.me/projects/sui-suto-bangladesh/' ? 'Link Copied ✓' : 'Copy Link'">Copy Link</span>
+                </button>
               </div>
             </div>
 
@@ -545,17 +586,18 @@
 
           <div class="mt-8 grid gap-6 ">
             <figure class="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#11141A]">
-              <div class="overflow-hidden border-b border-zinc-200 bg-zinc-950 dark:border-zinc-800">
-                <img
-                  src="/assets/images/project-gridui.svg"
-                  alt="Sui Suto Bangladesh textile and studio craft visual"
-                  width="1280"
-                  height="720"
-                  loading="eager"
-                  decoding="async"
-                  class="w-full aspect-[16/10] object-cover object-top"
-                >
-              </div>
+              <button
+                type="button"
+                @click="openProjectPlate('sui-suto-bangladesh', 0, $el)"
+                aria-label="Inspect plate 1: Sui Suto Bangladesh — connecting traditional needlework with modern retail"
+                class="group relative block w-full overflow-hidden border-b border-zinc-200 bg-zinc-950 text-left focus:outline-none dark:border-zinc-800"
+              >
+                <picture><source srcset="/assets/images/project-suisuto.webp" type="image/webp"><img src="/assets/images/project-suisuto.jpg" alt="Sui Suto Bangladesh textile and studio craft UI showcase" width="1200" height="750" loading="eager" decoding="async" class="w-full aspect-[16/10] object-cover object-top transition-transform duration-300 group-hover:scale-[1.015] motion-reduce:transform-none"></picture>
+                <span class="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-zinc-700/80 bg-zinc-950/85 px-2.5 py-1 font-mono text-[11px] text-zinc-100 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span>Inspect / Zoom</span>
+                  <span aria-hidden="true">↗</span>
+                </span>
+              </button>
               <figcaption class="px-5 py-3.5 font-mono text-xs text-zinc-600 dark:text-zinc-400">
                 <span class="text-emerald-600 dark:text-emerald-400">[01]</span> Sui Suto Bangladesh — connecting traditional needlework with modern retail
               </figcaption>
@@ -603,6 +645,142 @@
           </nav>
         </div>
       </footer>
+    </div>
+  </div>
+
+  <!-- Quick Search Command Palette Modal (Ctrl/Cmd + K) -->
+  <div
+    x-show="paletteOpen"
+    x-cloak
+    data-no-print
+    role="dialog"
+    aria-modal="true"
+    aria-label="Quick search command palette"
+    @click.self="closePalette()"
+    class="fixed inset-0 z-50 flex items-start justify-center bg-zinc-950/75 px-4 pt-16 sm:pt-24 backdrop-blur-sm"
+  >
+    <div class="w-full max-w-xl overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-[#11141A]">
+      <div class="flex items-center gap-3 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
+        <svg class="h-4 w-4 shrink-0 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+        <input
+          id="command-palette-input"
+          type="search"
+          x-model="paletteQuery"
+          @input="paletteIndex = 0"
+          placeholder="Search projects, CLO3D, textiles, pages, actions..."
+          aria-label="Search portfolio"
+          class="w-full bg-transparent text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100"
+        >
+        <button
+          type="button"
+          @click="closePalette()"
+          class="rounded-md border border-zinc-200 px-2 py-0.5 font-mono text-[11px] text-zinc-500 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-400 dark:hover:text-white"
+        >ESC</button>
+      </div>
+
+      <ul role="listbox" class="max-h-96 overflow-y-auto p-2">
+        <template x-if="paletteResults.length === 0">
+          <li class="px-4 py-8 text-center font-mono text-xs text-zinc-500">No matching projects, skills, or routes.</li>
+        </template>
+
+        <template x-for="(item, idx) in paletteResults" :key="item.id">
+          <li>
+            <button
+              type="button"
+              role="option"
+              :aria-selected="(paletteIndex === idx).toString()"
+              @mouseenter="paletteIndex = idx"
+              @click="executePaletteItem(item)"
+              :class="paletteIndex === idx ? 'bg-emerald-500/10 text-zinc-950 dark:text-white' : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/60'"
+              class="flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors"
+            >
+              <div class="min-w-0">
+                <p class="truncate text-sm font-medium" x-text="item.title"></p>
+                <p class="truncate text-xs text-zinc-500 dark:text-zinc-400" x-text="item.subtitle"></p>
+              </div>
+              <span class="shrink-0 rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[10px] uppercase text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400" x-text="item.kind"></span>
+            </button>
+          </li>
+        </template>
+      </ul>
+
+      <div class="flex items-center justify-between border-t border-zinc-200 px-4 py-2.5 font-mono text-[11px] text-zinc-500 dark:border-zinc-800">
+        <span>↑↓ Navigate · ↵ Open</span>
+        <span>shubash.me Quick Finder</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lookbook Plate Lightbox & Zoom Modal -->
+  <div
+    x-show="lightboxOpen"
+    x-cloak
+    data-no-print
+    role="dialog"
+    aria-modal="true"
+    :aria-label="lightboxProjectTitle ? lightboxProjectTitle + ' plate viewer' : 'Lookbook viewer'"
+    @click.self="closeLightbox()"
+    class="fixed inset-0 z-50 flex flex-col justify-between bg-zinc-950/95 p-4 sm:p-6 backdrop-blur-md"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-3 text-white">
+      <div class="min-w-0">
+        <p class="truncate font-mono text-xs text-emerald-400" x-text="(lightboxIndex + 1) + ' / ' + lightboxItems.length + ' · ' + lightboxProjectTitle"></p>
+        <p class="truncate text-sm text-zinc-300" x-text="activeLightboxItem ? activeLightboxItem.caption : ''"></p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          @click="toggleLightboxZoom()"
+          class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 font-mono text-xs text-zinc-200 hover:border-emerald-500 hover:text-white transition-colors"
+          x-text="lightboxZoomed ? 'Zoom 1.75x ✓' : 'Zoom 1x'"
+        >Zoom 1x</button>
+        <button
+          id="lightbox-close-btn"
+          type="button"
+          @click="closeLightbox()"
+          aria-label="Close plate viewer"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-zinc-500 hover:text-white"
+        >✕</button>
+      </div>
+    </div>
+
+    <div class="relative my-4 flex flex-1 items-center justify-center overflow-auto">
+      <template x-if="lightboxItems.length > 1">
+        <button
+          type="button"
+          @click="prevLightboxSlide()"
+          aria-label="Previous plate"
+          class="fixed left-4 top-1/2 z-10 -translate-y-1/2 rounded-xl border border-zinc-700 bg-zinc-900/90 px-3 py-2 font-mono text-sm text-white hover:border-emerald-500"
+        >←</button>
+      </template>
+
+      <template x-if="activeLightboxItem">
+        <picture @click="toggleLightboxZoom()" :class="lightboxZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'" class="flex max-h-full max-w-full items-center justify-center">
+          <source :srcset="activeLightboxItem.webp || activeLightboxItem.src" type="image/webp">
+          <img
+            :src="activeLightboxItem.src"
+            :alt="activeLightboxItem.alt"
+            :class="lightboxZoomed ? 'max-h-none max-w-none w-[140vw] sm:w-[115vw]' : 'max-h-[78vh] max-w-[92vw]'"
+            class="rounded-xl border border-zinc-800 object-contain shadow-2xl transition-all duration-200"
+          >
+        </picture>
+      </template>
+
+      <template x-if="lightboxItems.length > 1">
+        <button
+          type="button"
+          @click="nextLightboxSlide()"
+          aria-label="Next plate"
+          class="fixed right-4 top-1/2 z-10 -translate-y-1/2 rounded-xl border border-zinc-700 bg-zinc-900/90 px-3 py-2 font-mono text-sm text-white hover:border-emerald-500"
+        >→</button>
+      </template>
+    </div>
+
+    <div class="text-center font-mono text-[11px] text-zinc-400">
+      Click image or press Z to zoom · ← → to switch plates · ESC to close
     </div>
   </div>
 
