@@ -90,7 +90,7 @@ docker network ls | grep traefik
    ```
 2. Edit `.env` with your domain and Traefik certificate resolver:
    ```env
-   PORTFOLIO_DOMAIN=portfolio.yourdomain.com
+   PORTFOLIO_DOMAIN=shubash.me
    TRAEFIK_CERT_RESOLVER=letsencrypt
    ```
 3. Build and start the container:

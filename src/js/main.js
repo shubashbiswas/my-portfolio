@@ -7,7 +7,7 @@ const PORTFOLIO_CONFIG = {
   email: "shubashkumar@live.com",
   phone: "(+880) 1308058580",
   whatsapp: "01308058580",
-  websiteUrl: "http://shubash.online/",
+  websiteUrl: "https://shubash.me/",
   behanceUrl: "https://www.behance.net/shubash",
   linkedinUrl: "https://www.linkedin.com/in/designershubash/",
   instagramUrl: "https://www.instagram.com/_shubash_/",

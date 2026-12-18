@@ -370,6 +370,6 @@ window.PORTFOLIO_PROJECTS = [
     "primaryLabel": "Visit scholarsjournal.net",
     "primaryUrl": "https://scholarsjournal.net/",
     "secondaryLabel": "Website",
-    "secondaryUrl": "http://shubash.online/"
+    "secondaryUrl": "https://shubash.me/"
   }
 ];
