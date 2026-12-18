@@ -13,7 +13,7 @@ services:
     security_opt:
       - no-new-privileges:true
     networks:
-      - traefik
+      - gateway
     deploy:
       resources:
         limits:
@@ -22,9 +22,14 @@ services:
         reservations:
           cpus: "0.05"
           memory: "16M"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "2"
     labels:
       - "traefik.enable=true"
-      - "traefik.docker.network=traefik"
+      - "traefik.docker.network=${TRAEFIK_NETWORK:-traefik}"
       - "traefik.http.routers.portfolio.rule=Host(`${PORTFOLIO_DOMAIN:-shubash.me}`)"
       - "traefik.http.routers.portfolio.entrypoints=websecure"
       - "traefik.http.routers.portfolio.tls=true"
@@ -32,5 +37,6 @@ services:
       - "traefik.http.services.portfolio.loadbalancer.server.port=80"
 
 networks:
-  traefik:
+  gateway:
+    name: ${TRAEFIK_NETWORK:-traefik}
     external: true
