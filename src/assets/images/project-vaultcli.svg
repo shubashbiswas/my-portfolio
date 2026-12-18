@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" role="img" aria-label="CLO3D Public Workshop and 3D Rendering Animation pipeline preview">
+  <rect width="800" height="500" fill="#0B0D10"/>
+  <rect x="28" y="28" width="744" height="444" rx="14" fill="#11141A" stroke="#27272A" stroke-width="1.5"/>
+  <text x="56" y="72" fill="#10B981" font-family="ui-monospace, monospace" font-size="12">3D FASHION TECHNOLOGY · CLO3D &amp; BLENDER</text>
+  <text x="56" y="102" fill="#F4F4F5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="600">Public CLO3D Workshop &amp; E-Commerce Renders</text>
+
+  <!-- Wireframe mesh grid -->
+  <rect x="56" y="132" width="380" height="308" rx="10" fill="#0E1116" stroke="#27272A"/>
+  <path d="M126 360C160 220 220 180 246 180C272 180 332 220 366 360Z" fill="#161A22" stroke="#10B981" stroke-width="1.6"/>
+  <path d="M170 250C215 266 277 266 322 250M148 305C208 324 284 324 344 305" stroke="#52525B" stroke-width="1.2"/>
+  <line x1="246" y1="180" x2="246" y2="360" stroke="#10B981" stroke-dasharray="4 4"/>
+  <text x="80" y="416" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11">REAL-TIME CLOTH SIMULATION · TURNTABLE</text>
+
+  <!-- Pipeline stages -->
+  <rect x="462" y="132" width="282" height="90" rx="10" fill="#0E1116" stroke="#27272A"/>
+  <text x="484" y="164" fill="#10B981" font-family="ui-monospace, monospace" font-size="12">01 · DIGITAL PATTERN</text>
+  <text x="484" y="192" fill="#D4D4D8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">2D CAD blocks stitched into 3D avatar</text>
+
+  <rect x="462" y="240" width="282" height="90" rx="10" fill="#0E1116" stroke="#27272A"/>
+  <text x="484" y="272" fill="#10B981" font-family="ui-monospace, monospace" font-size="12">02 · SUBSTANCE PBR</text>
+  <text x="484" y="300" fill="#D4D4D8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Fabric weave, roughness &amp; normal maps</text>
+
+  <rect x="462" y="348" width="282" height="92" rx="10" fill="#0E1116" stroke="#10B981" stroke-opacity="0.45"/>
+  <text x="484" y="380" fill="#10B981" font-family="ui-monospace, monospace" font-size="12">03 · ANIMATION EXPORT</text>
+  <text x="484" y="408" fill="#D4D4D8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Marketing, runway &amp; e-commerce visuals</text>
+</svg>

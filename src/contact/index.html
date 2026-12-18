@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Shubash Kumar Biswas</title>
+  <meta name="description" content="Contact information for Shubash Kumar Biswas: email, phone, WhatsApp, Facebook, website, OneDrive portfolio, and address.">
+  <meta name="theme-color" content="#0B0D10">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact — Shubash Kumar Biswas">
+  <meta property="og:description" content="Contact information for Shubash Kumar Biswas: email, phone, WhatsApp, Facebook, website, OneDrive portfolio, and address.">
+  <meta property="og:image" content="/assets/images/avatar.svg">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <!-- Synchronous theme initialization before first paint to prevent FOUC -->
+  <script src="/js/theme-init.js"></script>
+  <!-- Register shared project data & Alpine components before Alpine initializes -->
+  <script src="/js/projects-data.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/alpine.min.js" defer></script>
+</head>
+<body
+  data-page="contact"
+  x-data="portfolioApp()"
+  @keydown.escape.window="mobileMenuOpen = false; quickMenuOpen = false"
+  class="min-h-screen w-full overflow-x-hidden bg-zinc-50 text-zinc-900 dark:bg-[#0B0D10] dark:text-zinc-100 selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300 transition-colors duration-200"
+>
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-emerald-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+  >
+    Skip to main content
+  </a>
+
+  <div id="scroll-sentinel" class="pointer-events-none absolute top-0 h-80 w-px opacity-0" aria-hidden="true"></div>
+  <div class="sr-only" aria-live="polite" aria-atomic="true" x-text="copyAnnouncement"></div>
+
+  <!-- Mobile / Tablet Sticky Header -->
+  <header class="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-zinc-50/90 backdrop-blur-md dark:border-zinc-800/80 dark:bg-[#0B0D10]/90 lg:hidden">
+    <div class="flex h-16 items-center justify-between px-4 sm:px-6">
+      <a href="/" class="inline-flex items-center gap-2.5 rounded-md py-1 pr-2">
+        <img src="/assets/icons/favicon.svg" alt="" width="28" height="28" class="h-7 w-7 rounded-md">
+        <span class="font-mono text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+          shubash.online<span class="text-emerald-600 dark:text-emerald-400">_</span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          @click="toggleTheme()"
+          :aria-pressed="darkMode.toString()"
+          :aria-label="darkMode ? 'Switch to light theme' : 'Switch to dark theme'"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+        >
+          <svg x-show="darkMode" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg x-show="!darkMode" x-cloak class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          @click="toggleMobileMenu()"
+          :aria-expanded="mobileMenuOpen.toString()"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+        >
+          <svg x-show="!mobileMenuOpen" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5m-16.5 9h16.5" />
+          </svg>
+          <svg x-show="mobileMenuOpen" x-cloak class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="mobile-nav"
+      x-show="mobileMenuOpen"
+      x-cloak
+      x-transition:enter="transition ease-out duration-150"
+      x-transition:enter-start="opacity-0 -translate-y-2"
+      x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-100"
+      x-transition:leave-start="opacity-100 translate-y-0"
+      x-transition:leave-end="opacity-0 -translate-y-2"
+      class="border-t border-zinc-200 bg-zinc-50 px-4 py-4 dark:border-zinc-800 dark:bg-[#0B0D10]"
+    >
+      <nav aria-label="Mobile navigation" class="grid grid-cols-2 gap-1.5">
+        <a
+          href="/"
+          :aria-current="activePage === 'overview' ? 'page' : false"
+          :class="activePage === 'overview' ? 'bg-white text-zinc-950 border border-zinc-200 dark:bg-[#11141A] dark:text-white dark:border-zinc-800 font-semibold' : 'text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70'"
+          @click="closeMobileMenu()"
+          class="rounded-lg px-3 py-2 text-sm font-medium"
+        >Overview</a>
+        <a
+          href="/about/"
+          :aria-current="activePage === 'about' ? 'page' : false"
+          :class="activePage === 'about' ? 'bg-white text-zinc-950 border border-zinc-200 dark:bg-[#11141A] dark:text-white dark:border-zinc-800 font-semibold' : 'text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70'"
+          @click="closeMobileMenu()"
+          class="rounded-lg px-3 py-2 text-sm font-medium"
+        >About</a>
+        <a
+          href="/skills/"
+          :aria-current="activePage === 'skills' ? 'page' : false"
+          :class="activePage === 'skills' ? 'bg-white text-zinc-950 border border-zinc-200 dark:bg-[#11141A] dark:text-white dark:border-zinc-800 font-semibold' : 'text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70'"
+          @click="closeMobileMenu()"
+          class="rounded-lg px-3 py-2 text-sm font-medium"
+        >Skills</a>
+        <a
+          href="/projects/"
+          :aria-current="activePage === 'projects' ? 'page' : false"
+          :class="activePage === 'projects' ? 'bg-white text-zinc-950 border border-zinc-200 dark:bg-[#11141A] dark:text-white dark:border-zinc-800 font-semibold' : 'text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70'"
+          @click="closeMobileMenu()"
+          class="rounded-lg px-3 py-2 text-sm font-medium"
+        >Projects</a>
+        <a
+          href="/experience/"
+          :aria-current="activePage === 'experience' ? 'page' : false"
+          :class="activePage === 'experience' ? 'bg-white text-zinc-950 border border-zinc-200 dark:bg-[#11141A] dark:text-white dark:border-zinc-800 font-semibold' : 'text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70'"
+          @click="closeMobileMenu()"
+          class="rounded-lg px-3 py-2 text-sm font-medium"
+        >Experience</a>
+        <a
+          href="/education/"
+          :aria-current="activePage === 'education' ? 'page' : false"
+          :class="activePage === 'education' ? 'bg-white text-zinc-950 border border-zinc-200 dark:bg-[#11141A] dark:text-white dark:border-zinc-800 font-semibold' : 'text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70'"
+          @click="closeMobileMenu()"
+          class="rounded-lg px-3 py-2 text-sm font-medium"
+        >Education</a>
+        <a
+          href="/cv/"
+          :aria-current="activePage === 'cv' ? 'page' : false"
+          :class="activePage === 'cv' ? 'bg-white text-zinc-950 border border-zinc-200 dark:bg-[#11141A] dark:text-white dark:border-zinc-800 font-semibold' : 'text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70'"
+          @click="closeMobileMenu()"
+          class="rounded-lg px-3 py-2 text-sm font-medium"
+        >CV / Resume</a>
+        <a
+          href="/contact/"
+          :aria-current="activePage === 'contact' ? 'page' : false"
+          :class="activePage === 'contact' ? 'bg-white text-zinc-950 border border-zinc-200 dark:bg-[#11141A] dark:text-white dark:border-zinc-800 font-semibold' : 'text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70'"
+          @click="closeMobileMenu()"
+          class="rounded-lg px-3 py-2 text-sm font-medium"
+        >Contact</a>
+      </nav>
+      <div class="mt-4 grid grid-cols-2 gap-2 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+        <a
+          :href="cvViewUrl"
+          href="/assets/files/my-cv.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-lg border border-zinc-300 px-3 py-2 text-xs font-semibold text-zinc-800 dark:border-zinc-700 dark:text-zinc-200"
+        >View CV</a>
+        <a
+          :href="cvDownloadUrl"
+          href="/assets/files/my-cv.pdf"
+          :download="config.cv.downloadFilename"
+          download="Shubash-Kumar-Biswas-CV.pdf"
+          class="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white"
+        >Download CV</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Viewport Architectural Shell -->
+  <div class="w-full lg:grid lg:grid-cols-[272px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)]">
+    <!-- Persistent Desktop Left Rail -->
+    <aside class="hidden lg:flex lg:sticky lg:top-0 lg:h-screen lg:flex-col lg:justify-between border-r border-zinc-200/80 bg-zinc-100/60 px-6 py-7 dark:border-zinc-800/80 dark:bg-[#0D1015]">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <a href="/" class="inline-flex items-center gap-2.5 rounded-md py-1 pr-2">
+            <img src="/assets/icons/favicon.svg" alt="" width="28" height="28" class="h-7 w-7 rounded-md">
+            <span class="font-mono text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+              shubash.online<span class="text-emerald-600 dark:text-emerald-400">_</span>
+            </span>
+          </a>
+
+          <button
+            type="button"
+            @click="toggleTheme()"
+            :aria-pressed="darkMode.toString()"
+            :aria-label="darkMode ? 'Switch to light theme' : 'Switch to dark theme'"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-white transition-colors"
+          >
+            <svg x-show="darkMode" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <svg x-show="!darkMode" x-cloak class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-zinc-800 dark:bg-[#11141A]">
+          <div class="flex items-center gap-3">
+            <img
+              src="/assets/images/profile.jpg"
+              alt="Shubash Kumar Biswas portrait"
+              width="48"
+              height="48"
+              class="h-11 w-11 rounded-lg border border-zinc-200 object-cover object-top dark:border-zinc-800"
+            >
+            <div class="min-w-0">
+              <p class="truncate text-sm font-semibold text-zinc-950 dark:text-white">Shubash Kumar Biswas</p>
+              <p class="truncate font-mono text-[11px] text-zinc-500">Fashion &amp; Textile Designer</p>
+            </div>
+          </div>
+          <div class="mt-3 flex items-center gap-2 border-t border-zinc-200/70 pt-2.5 font-mono text-[11px] text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+            <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+              <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping motion-reduce:animate-none"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            </span>
+            <span class="truncate">BANGLADESH · CLO3D &amp; TEXTILES</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="space-y-1">
+          <a
+            href="/"
+            :aria-current="activePage === 'overview' ? 'page' : false"
+            :class="activePage === 'overview' ? 'border-emerald-500 bg-white text-zinc-950 shadow-2xs dark:bg-[#11141A] dark:text-white' : 'border-transparent text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/40 dark:hover:text-zinc-100'"
+            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-xs font-medium transition-colors"
+          >
+            <span>Overview</span>
+            <span class="font-mono text-[11px] text-zinc-400">00</span>
+          </a>
+          <a
+            href="/about/"
+            :aria-current="activePage === 'about' ? 'page' : false"
+            :class="activePage === 'about' ? 'border-emerald-500 bg-white text-zinc-950 shadow-2xs dark:bg-[#11141A] dark:text-white' : 'border-transparent text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/40 dark:hover:text-zinc-100'"
+            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-xs font-medium transition-colors"
+          >
+            <span>About</span>
+            <span class="font-mono text-[11px] text-zinc-400">01</span>
+          </a>
+          <a
+            href="/skills/"
+            :aria-current="activePage === 'skills' ? 'page' : false"
+            :class="activePage === 'skills' ? 'border-emerald-500 bg-white text-zinc-950 shadow-2xs dark:bg-[#11141A] dark:text-white' : 'border-transparent text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/40 dark:hover:text-zinc-100'"
+            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-xs font-medium transition-colors"
+          >
+            <span>Skills & Tools</span>
+            <span class="font-mono text-[11px] text-zinc-400">02</span>
+          </a>
+          <a
+            href="/projects/"
+            :aria-current="activePage === 'projects' ? 'page' : false"
+            :class="activePage === 'projects' ? 'border-emerald-500 bg-white text-zinc-950 shadow-2xs dark:bg-[#11141A] dark:text-white' : 'border-transparent text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/40 dark:hover:text-zinc-100'"
+            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-xs font-medium transition-colors"
+          >
+            <span>Projects & Portfolio</span>
+            <span class="font-mono text-[11px] text-zinc-400">03</span>
+          </a>
+          <a
+            href="/experience/"
+            :aria-current="activePage === 'experience' ? 'page' : false"
+            :class="activePage === 'experience' ? 'border-emerald-500 bg-white text-zinc-950 shadow-2xs dark:bg-[#11141A] dark:text-white' : 'border-transparent text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/40 dark:hover:text-zinc-100'"
+            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-xs font-medium transition-colors"
+          >
+            <span>Experience</span>
+            <span class="font-mono text-[11px] text-zinc-400">04</span>
+          </a>
+          <a
+            href="/education/"
+            :aria-current="activePage === 'education' ? 'page' : false"
+            :class="activePage === 'education' ? 'border-emerald-500 bg-white text-zinc-950 shadow-2xs dark:bg-[#11141A] dark:text-white' : 'border-transparent text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/40 dark:hover:text-zinc-100'"
+            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-xs font-medium transition-colors"
+          >
+            <span>Education</span>
+            <span class="font-mono text-[11px] text-zinc-400">05</span>
+          </a>
+          <a
+            href="/cv/"
+            :aria-current="activePage === 'cv' ? 'page' : false"
+            :class="activePage === 'cv' ? 'border-emerald-500 bg-white text-zinc-950 shadow-2xs dark:bg-[#11141A] dark:text-white' : 'border-transparent text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/40 dark:hover:text-zinc-100'"
+            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-xs font-medium transition-colors"
+          >
+            <span>CV / Resume</span>
+            <span class="font-mono text-[11px] text-zinc-400">06</span>
+          </a>
+          <a
+            href="/contact/"
+            :aria-current="activePage === 'contact' ? 'page' : false"
+            :class="activePage === 'contact' ? 'border-emerald-500 bg-white text-zinc-950 shadow-2xs dark:bg-[#11141A] dark:text-white' : 'border-transparent text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/40 dark:hover:text-zinc-100'"
+            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-xs font-medium transition-colors"
+          >
+            <span>Contact</span>
+            <span class="font-mono text-[11px] text-zinc-400">07</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Rail Footer -->
+      <div class="space-y-3 border-t border-zinc-200/80 pt-5 dark:border-zinc-800/80">
+        <div class="relative" @click.outside="quickMenuOpen = false">
+          <button
+            type="button"
+            @click="quickMenuOpen = !quickMenuOpen"
+            :aria-expanded="quickMenuOpen.toString()"
+            aria-haspopup="menu"
+            class="flex w-full items-center justify-between rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-800 hover:border-zinc-300 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-200 dark:hover:border-zinc-700 transition-colors"
+          >
+            <span>Quick Resume &amp; Links</span>
+            <svg class="h-3.5 w-3.5 transition-transform duration-150" :class="quickMenuOpen ? 'rotate-180' : ''" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+
+          <div
+            x-show="quickMenuOpen"
+            x-cloak
+            x-transition:enter="transition ease-out duration-120"
+            x-transition:enter-start="opacity-0 scale-95"
+            x-transition:enter-end="opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-100"
+            x-transition:leave-start="opacity-100 scale-100"
+            x-transition:leave-end="opacity-0 scale-95"
+            role="menu"
+            aria-label="Resume actions"
+            class="absolute bottom-full left-0 mb-2 w-full origin-bottom rounded-xl border border-zinc-200 bg-white p-1.5 shadow-xl dark:border-zinc-800 dark:bg-[#11141A]"
+          >
+            <a
+              :href="cvViewUrl"
+              href="/assets/files/my-cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="menuitem"
+              @click="quickMenuOpen = false"
+              class="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800/70"
+            >
+              <span>View CV in Tab</span>
+              <span class="font-mono text-[10px] text-zinc-400">PDF</span>
+            </a>
+            <a
+              :href="cvDownloadUrl"
+              href="/assets/files/my-cv.pdf"
+              :download="config.cv.downloadFilename"
+              download="Shubash-Kumar-Biswas-CV.pdf"
+              role="menuitem"
+              @click="quickMenuOpen = false"
+              class="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800/70"
+            >
+              <span>Download CV</span>
+              <span class="font-mono text-[10px] text-emerald-600 dark:text-emerald-400">SAVE</span>
+            </a>
+            <a
+              :href="config.behanceUrl"
+              href="https://www.behance.net/shubash"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="menuitem"
+              @click="quickMenuOpen = false"
+              class="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800/70"
+            >
+              <span>Behance Portfolio</span>
+              <span class="font-mono text-[10px] text-zinc-400">BE</span>
+            </a>
+            <a
+              :href="config.linkedinUrl"
+              href="https://www.linkedin.com/in/designershubash/"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="menuitem"
+              @click="quickMenuOpen = false"
+              class="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800/70"
+            >
+              <span>LinkedIn Profile</span>
+              <span class="font-mono text-[10px] text-zinc-400">IN</span>
+            </a>
+            <a
+              :href="config.portfolioExternalUrl"
+              href="https://1drv.ms/b/s!ArGt9IbicJ5HiIpu4t0OjMDWZTUukQ?e=zI70Ne"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="menuitem"
+              @click="quickMenuOpen = false"
+              class="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800/70"
+            >
+              <span>2024 Portfolio PDF</span>
+              <span class="font-mono text-[10px] text-zinc-400">1DRV</span>
+            </a>
+            <button
+              type="button"
+              role="menuitem"
+              @click="copyToClipboard(config.email, 'Email address'); quickMenuOpen = false"
+              class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800/70"
+            >
+              <span>Copy Email</span>
+              <span class="font-mono text-[10px] text-zinc-400">CLIP</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <a
+            :href="cvViewUrl"
+            href="/assets/files/my-cv.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center rounded-lg border border-zinc-300 bg-white px-2.5 py-2 text-xs font-semibold text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors"
+          >View CV</a>
+          <a
+            :href="cvDownloadUrl"
+            href="/assets/files/my-cv.pdf"
+            :download="config.cv.downloadFilename"
+            download="Shubash-Kumar-Biswas-CV.pdf"
+            class="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-2.5 py-2 text-xs font-semibold text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 transition-colors"
+          >Download</a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-1 font-mono text-[11px] text-zinc-500">
+          <a href="https://www.behance.net/shubash" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white">Behance</a>
+          <a href="https://www.linkedin.com/in/designershubash/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white">LinkedIn</a>
+          <a href="https://www.instagram.com/_shubash_/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white">Instagram</a>
+          <a href="https://www.facebook.com/ShubashKrBiswas" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white">Facebook</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Right Canvas -->
+    <div class="min-w-0 flex flex-col">
+      <main id="main-content" class="flex-1">
+        <section class="relative overflow-hidden border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <div class="pointer-events-none absolute inset-0 bg-grid-pattern [mask-image:radial-gradient(ellipse_90%_80%_at_70%_20%,#000_45%,transparent_100%)]" aria-hidden="true"></div>
+          <div class="relative flex flex-col justify-between gap-6 px-6 py-12 sm:px-10 sm:py-14 xl:flex-row xl:items-end xl:px-12 dark:bg-[#0B0D10]/70">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">07 / Contact</p>
+              <h1 class="mt-2 text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl xl:text-5xl dark:text-white">Direct channels & availability.</h1>
+              <p class="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">Reach out directly for fashion & textile design opportunities, CLO3D 3D garment prototyping, collection leadership, or workshops.</p>
+            </div>
+            <div class="font-mono text-xs text-zinc-500 dark:text-zinc-400">JHENAIDAH, BANGLADESH · +880 1308058580</div>
+          </div>
+        </section>
+
+        <section class="px-6 py-14 sm:px-10 xl:px-12">
+          <div class="grid gap-10 xl:grid-cols-12">
+            <div class="xl:col-span-5 space-y-6">
+              <h2 class="text-2xl font-semibold tracking-tight text-zinc-950 dark:text-white">
+                Let’s collaborate on fashion, textiles &amp; 3D prototyping.
+              </h2>
+              <p class="text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
+                Use email, phone, or WhatsApp for direct communication—no contact forms or third-party tracking scripts.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <a
+                  :href="'mailto:' + config.email"
+                  href="mailto:shubashkumar@live.com"
+                  class="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white transition-colors"
+                >
+                  <span>Email Shubash</span>
+                </a>
+
+                <button
+                  type="button"
+                  @click="copyToClipboard(config.email, 'Email address')"
+                  class="inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 font-mono text-xs font-medium text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-[#11141A] dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors"
+                >
+                  <span x-text="copiedText === config.email ? 'Copied ✓' : 'Copy ' + config.email">Copy shubashkumar@live.com</span>
+                </button>
+              </div>
+            </div>
+
+            <dl class="xl:col-span-7 grid gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-3 dark:border-zinc-800 dark:bg-zinc-800">
+              <div class="bg-white p-6 dark:bg-[#11141A]">
+                <dt class="font-mono text-[11px] uppercase text-zinc-500">Email</dt>
+                <dd class="mt-2">
+                  <a :href="'mailto:' + config.email" href="mailto:shubashkumar@live.com" class="font-mono text-xs text-zinc-900 hover:text-emerald-600 dark:text-zinc-200 dark:hover:text-emerald-400">shubashkumar@live.com</a>
+                </dd>
+              </div>
+
+              <div class="bg-white p-6 dark:bg-[#11141A]">
+                <dt class="font-mono text-[11px] uppercase text-zinc-500">Phone / WhatsApp</dt>
+                <dd class="mt-2 space-y-1.5">
+                  <a href="tel:+8801308058580" class="block font-mono text-xs text-zinc-900 hover:text-emerald-600 dark:text-zinc-200 dark:hover:text-emerald-400">(+880) 1308058580</a>
+                  <a href="https://wa.me/8801308058580" target="_blank" rel="noopener noreferrer" class="block font-mono text-[11px] text-emerald-600 hover:underline dark:text-emerald-400">WhatsApp: 01308058580 ↗</a>
+                </dd>
+              </div>
+
+              <div class="bg-white p-6 dark:bg-[#11141A]">
+                <dt class="font-mono text-[11px] uppercase text-zinc-500">Behance</dt>
+                <dd class="mt-2">
+                  <a href="https://www.behance.net/shubash" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-zinc-900 hover:text-emerald-600 dark:text-zinc-200 dark:hover:text-emerald-400">behance.net/shubash ↗</a>
+                </dd>
+              </div>
+
+              <div class="bg-white p-6 dark:bg-[#11141A]">
+                <dt class="font-mono text-[11px] uppercase text-zinc-500">LinkedIn</dt>
+                <dd class="mt-2">
+                  <a href="https://www.linkedin.com/in/designershubash/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-zinc-900 hover:text-emerald-600 dark:text-zinc-200 dark:hover:text-emerald-400">in/designershubash ↗</a>
+                </dd>
+              </div>
+
+              <div class="bg-white p-6 dark:bg-[#11141A]">
+                <dt class="font-mono text-[11px] uppercase text-zinc-500">Instagram</dt>
+                <dd class="mt-2">
+                  <a href="https://www.instagram.com/_shubash_/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-zinc-900 hover:text-emerald-600 dark:text-zinc-200 dark:hover:text-emerald-400">@_shubash_ ↗</a>
+                </dd>
+              </div>
+
+              <div class="bg-white p-6 dark:bg-[#11141A]">
+                <dt class="font-mono text-[11px] uppercase text-zinc-500">Facebook</dt>
+                <dd class="mt-2">
+                  <a href="https://www.facebook.com/ShubashKrBiswas" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-zinc-900 hover:text-emerald-600 dark:text-zinc-200 dark:hover:text-emerald-400">/ShubashKrBiswas ↗</a>
+                </dd>
+              </div>
+
+              <div class="bg-white p-6 dark:bg-[#11141A]">
+                <dt class="font-mono text-[11px] uppercase text-zinc-500">Live Works</dt>
+                <dd class="mt-2 space-y-1 font-mono text-xs">
+                  <a href="https://turnto.tech/" target="_blank" rel="noopener noreferrer" class="block text-emerald-600 hover:underline dark:text-emerald-400">turnto.tech ↗</a>
+                  <a href="https://suisuto.com/" target="_blank" rel="noopener noreferrer" class="block text-emerald-600 hover:underline dark:text-emerald-400">suisuto.com ↗</a>
+                  <a href="https://scholarsjournal.net/" target="_blank" rel="noopener noreferrer" class="block text-emerald-600 hover:underline dark:text-emerald-400">scholarsjournal.net ↗</a>
+                </dd>
+              </div>
+
+              <div class="bg-white p-6 dark:bg-[#11141A]">
+                <dt class="font-mono text-[11px] uppercase text-zinc-500">Personal Website</dt>
+                <dd class="mt-2">
+                  <a href="http://shubash.online/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-zinc-900 hover:text-emerald-600 dark:text-zinc-200 dark:hover:text-emerald-400">http://shubash.online/ ↗</a>
+                </dd>
+              </div>
+
+              <div class="bg-white p-6 dark:bg-[#11141A]">
+                <dt class="font-mono text-[11px] uppercase text-zinc-500">Home Address</dt>
+                <dd class="mt-2 text-xs leading-relaxed text-zinc-900 dark:text-zinc-200">
+                  Nosti, Shoshtar Bazar Mahespur, 7340 Jhenaidah (Bangladesh)
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="border-t border-zinc-200/80 bg-zinc-100/60 px-6 py-8 sm:px-10 xl:px-12 dark:border-zinc-800/80 dark:bg-[#090B0E]">
+        <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400">
+            &copy; 2026 Shubash Kumar Biswas · shubash.online
+          </p>
+
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-4 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <a href="/" class="hover:text-zinc-950 dark:hover:text-white">Overview</a>
+            <a href="/about/" class="hover:text-zinc-950 dark:hover:text-white">About</a>
+            <a href="/skills/" class="hover:text-zinc-950 dark:hover:text-white">Skills</a>
+            <a href="/projects/" class="hover:text-zinc-950 dark:hover:text-white">Projects</a>
+            <a href="/experience/" class="hover:text-zinc-950 dark:hover:text-white">Experience</a>
+            <a href="/education/" class="hover:text-zinc-950 dark:hover:text-white">Education</a>
+            <a href="/cv/" class="hover:text-zinc-950 dark:hover:text-white">CV</a>
+            <a href="/contact/" class="hover:text-zinc-950 dark:hover:text-white">Contact</a>
+            <button
+              type="button"
+              @click="scrollToTop()"
+              class="inline-flex items-center gap-1 font-mono text-emerald-700 hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300"
+            >
+              <span>Top</span>
+              <span aria-hidden="true">↑</span>
+            </button>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Floating Back-to-Top Button -->
+  <button
+    type="button"
+    x-show="showBackToTop"
+    x-cloak
+    x-transition:enter="transition ease-out duration-150"
+    x-transition:enter-start="opacity-0 translate-y-2"
+    x-transition:enter-end="opacity-100 translate-y-0"
+    x-transition:leave="transition ease-in duration-100"
+    x-transition:leave-start="opacity-100 translate-y-0"
+    x-transition:leave-end="opacity-0 translate-y-2"
+    @click="scrollToTop()"
+    aria-label="Back to top"
+    class="fixed right-5 bottom-5 z-30 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white/95 text-zinc-800 shadow-lg backdrop-blur-sm hover:border-emerald-500 hover:text-emerald-600 dark:border-zinc-800 dark:bg-[#11141A]/95 dark:text-zinc-200 dark:hover:border-emerald-500 dark:hover:text-emerald-400 transition-colors"
+  >
+    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+    </svg>
+  </button>
+</body>
+</html>

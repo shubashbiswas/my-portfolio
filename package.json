@@ -1,0 +1,22 @@
+{
+  "name": "developer-portfolio",
+  "version": "1.0.0",
+  "description": "Lightweight, high-performance static developer portfolio built with HTML5, Tailwind CSS, Alpine.js, and Vanilla JavaScript.",
+  "private": true,
+  "scripts": {
+    "postinstall": "node scripts/copy-vendor.mjs",
+    "dev:css": "tailwindcss -i ./src/css/input.css -o ./src/css/styles.css --watch",
+    "build:css": "tailwindcss -i ./src/css/input.css -o ./dist/css/styles.css --minify",
+    "build:pages": "node scripts/generate-pages.mjs",
+    "build:assets": "node scripts/copy-vendor.mjs && node scripts/build.mjs",
+    "build": "npm run build:pages && npm run build:assets && npm run build:css",
+    "clean": "rm -rf dist src/css/styles.css src/js/alpine.min.js"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "dependencies": {
+    "alpinejs": "^3.14.9"
+  }
+}

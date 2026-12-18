@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shubash Kumar Biswas — Fashion & Textile Designer · Overview</title>
+  <meta name="description" content="Portfolio overview of Shubash Kumar Biswas, Fashion and Textile Designer (M.Des, B.Des) specializing in CLO3D, Blender, Substance Suite, and garment craftsmanship.">
+  <meta name="theme-color" content="#0B0D10">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shubash Kumar Biswas — Fashion & Textile Designer · Overview">
+  <meta property="og:description" content="Portfolio overview of Shubash Kumar Biswas, Fashion and Textile Designer (M.Des, B.Des) specializing in CLO3D, Blender, Substance Suite, and garment craftsmanship.">
+  <meta property="og:image" content="/assets/images/avatar.svg">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <!-- Synchronous theme initialization before first paint to prevent FOUC -->
+  <script src="/js/theme-init.js"></script>
+  <!-- Register shared project data & Alpine components before Alpine initializes -->
+  <script src="/js/projects-data.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/alpine.min.js" defer></script>
+</head>
+<body
+  data-page="overview"
+  x-data="portfolioApp()"
+  @keydown.escape.window="mobileMenuOpen = false; quickMenuOpen = false"
+  class="min-h-screen w-full overflow-x-hidden bg-zinc-50 text-zinc-900 dark:bg-[#0B0D10] dark:text-zinc-100 selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300 transition-colors duration-200"
+>
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-emerald-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+  >
+    Skip to main content
+  </a>
+
+  <div id="scroll-sentinel" class="pointer-events-none absolute top-0 h-80 w-px opacity-0" aria-hidden="true"></div>
+  <div class="sr-only" aria-live="polite" aria-atomic="true" x-text="copyAnnouncement"></div>
+
+  <!-- Mobile / Tablet Sticky Header -->
+  <header class="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-zinc-50/90 backdrop-blur-md dark:border-zinc-800/80 dark:bg-[#0B0D10]/90 lg:hidden">
+    <div class="flex h-16 items-center justify-between px-4 sm:px-6">
+      <a href="/" class="inline-flex items-center gap-2.5 rounded-md py-1 pr-2">
+        <img src="/assets/icons/favicon.svg" alt="" width="28" height="28" class="h-7 w-7 rounded-md">
+        <span class="font-mono text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+          shubash.online<span class="text-emerald-600 dark:text-emerald-400">_</span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          @click="toggleTheme()"
+          :aria-pressed="darkMode.toString()"
+          :aria-label="darkMode ? 'Switch to light theme' : 'Switch to dark theme'"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+        >
+          <svg x-show="darkMode" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg x-show="!darkMode" x-cloak class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          @click="toggleMobileMenu()"
+          :aria-expanded="mobileMenuOpen.toString()"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+        >
+          <svg x-show="!mobileMenuOpen" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5m-16.5 9h16.5" />
+          </svg>
+          <svg x-show="mobileMenuOpen" x-cloak class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="mobile-nav"
+      x-show="mobileMenuOpen"
+      x-cloak
+      x-transition:enter="transition ease-out duration-150"
+      x-transition:enter-start="opacity-0 -translate-y-2"
+      x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-100"
+      x-transition:leave-start="opacity-100 translate-y-0"
+      x-transition:leave-end="opacity-0 -translate-y-2"
+      class="border-t border-zinc-200 bg-zinc-50 px-4 py-4 dark:border-zinc-800 dark:bg-[#0B0D10]"
+    >
+      <nav aria-label="Mobile navigation" class="grid grid-cols-2 gap-1.5">
+        <a
+          href="/"
+          :aria-current="activePage === 'overview' ? 'page' : false"
+          :class="activePage === 'overview' ? 'bg-white text-zinc-950 border border-zinc-200 dark:bg-[#11141A] dark:text-white dark:border-zinc-800 font-semibold' : 'text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70'"
+          @click="closeMobileMenu()"
+          class="rounded-lg px-3 py-2 text-sm font-medium"
+        >Overview</a>
+        <a
+          href="/about/"
+          :aria-current="activePage === 'about' ? 'page' : false"
+          :class="activePage === 'about' ? 'bg-white text-zinc-950 border border-zinc-200 dark:bg-[#11141A] dark:text-white dark:border-zinc-800 font-semibold' : 'text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70'"
+          @click="closeMobileMenu()"
+          class="rounded-lg px-3 py-2 text-sm font-medium"
+        >About</a>
+        <a
+          href="/skills/"
+          :aria-current="activePage === 'skills' ? 'page' : false"
+          :class="activePage === 'skills' ? 'bg-white text-zinc-950 border border-zinc-200 dark:bg-[#11141A] dark:text-white dark:border-zinc-800 font-semibold' : 'text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70'"
+          @click="closeMobileMenu()"
+          class="rounded-lg px-3 py-2 text-sm font-medium"
+        >Skills</a>
+        <a
+          href="/projects/"
+          :aria-current="activePage === 'projects' ? 'page' : false"
+          :class="activePage === 'projects' ? 'bg-white text-zinc-950 border border-zinc-200 dark:bg-[#11141A] dark:text-white dark:border-zinc-800 font-semibold' : 'text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70'"
+          @click="closeMobileMenu()"
+          class="rounded-lg px-3 py-2 text-sm font-medium"
+        >Projects</a>
+        <a
+          href="/experience/"
+          :aria-current="activePage === 'experience' ? 'page' : false"
+          :class="activePage === 'experience' ? 'bg-white text-zinc-950 border border-zinc-200 dark:bg-[#11141A] dark:text-white dark:border-zinc-800 font-semibold' : 'text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70'"
+          @click="closeMobileMenu()"
+          class="rounded-lg px-3 py-2 text-sm font-medium"
+        >Experience</a>
+        <a
+          href="/education/"
+          :aria-current="activePage === 'education' ? 'page' : false"
+          :class="activePage === 'education' ? 'bg-white text-zinc-950 border border-zinc-200 dark:bg-[#11141A] dark:text-white dark:border-zinc-800 font-semibold' : 'text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70'"
+          @click="closeMobileMenu()"
+          class="rounded-lg px-3 py-2 text-sm font-medium"
+        >Education</a>
+        <a
+          href="/cv/"
+          :aria-current="activePage === 'cv' ? 'page' : false"
+          :class="activePage === 'cv' ? 'bg-white text-zinc-950 border border-zinc-200 dark:bg-[#11141A] dark:text-white dark:border-zinc-800 font-semibold' : 'text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70'"
+          @click="closeMobileMenu()"
+          class="rounded-lg px-3 py-2 text-sm font-medium"
+        >CV / Resume</a>
+        <a
+          href="/contact/"
+          :aria-current="activePage === 'contact' ? 'page' : false"
+          :class="activePage === 'contact' ? 'bg-white text-zinc-950 border border-zinc-200 dark:bg-[#11141A] dark:text-white dark:border-zinc-800 font-semibold' : 'text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70'"
+          @click="closeMobileMenu()"
+          class="rounded-lg px-3 py-2 text-sm font-medium"
+        >Contact</a>
+      </nav>
+      <div class="mt-4 grid grid-cols-2 gap-2 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+        <a
+          :href="cvViewUrl"
+          href="/assets/files/my-cv.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-lg border border-zinc-300 px-3 py-2 text-xs font-semibold text-zinc-800 dark:border-zinc-700 dark:text-zinc-200"
+        >View CV</a>
+        <a
+          :href="cvDownloadUrl"
+          href="/assets/files/my-cv.pdf"
+          :download="config.cv.downloadFilename"
+          download="Shubash-Kumar-Biswas-CV.pdf"
+          class="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white"
+        >Download CV</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Viewport Architectural Shell -->
+  <div class="w-full lg:grid lg:grid-cols-[272px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)]">
+    <!-- Persistent Desktop Left Rail -->
+    <aside class="hidden lg:flex lg:sticky lg:top-0 lg:h-screen lg:flex-col lg:justify-between border-r border-zinc-200/80 bg-zinc-100/60 px-6 py-7 dark:border-zinc-800/80 dark:bg-[#0D1015]">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <a href="/" class="inline-flex items-center gap-2.5 rounded-md py-1 pr-2">
+            <img src="/assets/icons/favicon.svg" alt="" width="28" height="28" class="h-7 w-7 rounded-md">
+            <span class="font-mono text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+              shubash.online<span class="text-emerald-600 dark:text-emerald-400">_</span>
+            </span>
+          </a>
+
+          <button
+            type="button"
+            @click="toggleTheme()"
+            :aria-pressed="darkMode.toString()"
+            :aria-label="darkMode ? 'Switch to light theme' : 'Switch to dark theme'"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-white transition-colors"
+          >
+            <svg x-show="darkMode" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <svg x-show="!darkMode" x-cloak class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-zinc-800 dark:bg-[#11141A]">
+          <div class="flex items-center gap-3">
+            <img
+              src="/assets/images/profile.jpg"
+              alt="Shubash Kumar Biswas portrait"
+              width="48"
+              height="48"
+              class="h-11 w-11 rounded-lg border border-zinc-200 object-cover object-top dark:border-zinc-800"
+            >
+            <div class="min-w-0">
+              <p class="truncate text-sm font-semibold text-zinc-950 dark:text-white">Shubash Kumar Biswas</p>
+              <p class="truncate font-mono text-[11px] text-zinc-500">Fashion &amp; Textile Designer</p>
+            </div>
+          </div>
+          <div class="mt-3 flex items-center gap-2 border-t border-zinc-200/70 pt-2.5 font-mono text-[11px] text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+            <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+              <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping motion-reduce:animate-none"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            </span>
+            <span class="truncate">BANGLADESH · CLO3D &amp; TEXTILES</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="space-y-1">
+          <a
+            href="/"
+            :aria-current="activePage === 'overview' ? 'page' : false"
+            :class="activePage === 'overview' ? 'border-emerald-500 bg-white text-zinc-950 shadow-2xs dark:bg-[#11141A] dark:text-white' : 'border-transparent text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/40 dark:hover:text-zinc-100'"
+            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-xs font-medium transition-colors"
+          >
+            <span>Overview</span>
+            <span class="font-mono text-[11px] text-zinc-400">00</span>
+          </a>
+          <a
+            href="/about/"
+            :aria-current="activePage === 'about' ? 'page' : false"
+            :class="activePage === 'about' ? 'border-emerald-500 bg-white text-zinc-950 shadow-2xs dark:bg-[#11141A] dark:text-white' : 'border-transparent text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/40 dark:hover:text-zinc-100'"
+            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-xs font-medium transition-colors"
+          >
+            <span>About</span>
+            <span class="font-mono text-[11px] text-zinc-400">01</span>
+          </a>
+          <a
+            href="/skills/"
+            :aria-current="activePage === 'skills' ? 'page' : false"
+            :class="activePage === 'skills' ? 'border-emerald-500 bg-white text-zinc-950 shadow-2xs dark:bg-[#11141A] dark:text-white' : 'border-transparent text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/40 dark:hover:text-zinc-100'"
+            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-xs font-medium transition-colors"
+          >
+            <span>Skills & Tools</span>
+            <span class="font-mono text-[11px] text-zinc-400">02</span>
+          </a>
+          <a
+            href="/projects/"
+            :aria-current="activePage === 'projects' ? 'page' : false"
+            :class="activePage === 'projects' ? 'border-emerald-500 bg-white text-zinc-950 shadow-2xs dark:bg-[#11141A] dark:text-white' : 'border-transparent text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/40 dark:hover:text-zinc-100'"
+            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-xs font-medium transition-colors"
+          >
+            <span>Projects & Portfolio</span>
+            <span class="font-mono text-[11px] text-zinc-400">03</span>
+          </a>
+          <a
+            href="/experience/"
+            :aria-current="activePage === 'experience' ? 'page' : false"
+            :class="activePage === 'experience' ? 'border-emerald-500 bg-white text-zinc-950 shadow-2xs dark:bg-[#11141A] dark:text-white' : 'border-transparent text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/40 dark:hover:text-zinc-100'"
+            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-xs font-medium transition-colors"
+          >
+            <span>Experience</span>
+            <span class="font-mono text-[11px] text-zinc-400">04</span>
+          </a>
+          <a
+            href="/education/"
+            :aria-current="activePage === 'education' ? 'page' : false"
+            :class="activePage === 'education' ? 'border-emerald-500 bg-white text-zinc-950 shadow-2xs dark:bg-[#11141A] dark:text-white' : 'border-transparent text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/40 dark:hover:text-zinc-100'"
+            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-xs font-medium transition-colors"
+          >
+            <span>Education</span>
+            <span class="font-mono text-[11px] text-zinc-400">05</span>
+          </a>
+          <a
+            href="/cv/"
+            :aria-current="activePage === 'cv' ? 'page' : false"
+            :class="activePage === 'cv' ? 'border-emerald-500 bg-white text-zinc-950 shadow-2xs dark:bg-[#11141A] dark:text-white' : 'border-transparent text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/40 dark:hover:text-zinc-100'"
+            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-xs font-medium transition-colors"
+          >
+            <span>CV / Resume</span>
+            <span class="font-mono text-[11px] text-zinc-400">06</span>
+          </a>
+          <a
+            href="/contact/"
+            :aria-current="activePage === 'contact' ? 'page' : false"
+            :class="activePage === 'contact' ? 'border-emerald-500 bg-white text-zinc-950 shadow-2xs dark:bg-[#11141A] dark:text-white' : 'border-transparent text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/40 dark:hover:text-zinc-100'"
+            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-xs font-medium transition-colors"
+          >
+            <span>Contact</span>
+            <span class="font-mono text-[11px] text-zinc-400">07</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Rail Footer -->
+      <div class="space-y-3 border-t border-zinc-200/80 pt-5 dark:border-zinc-800/80">
+        <div class="relative" @click.outside="quickMenuOpen = false">
+          <button
+            type="button"
+            @click="quickMenuOpen = !quickMenuOpen"
+            :aria-expanded="quickMenuOpen.toString()"
+            aria-haspopup="menu"
+            class="flex w-full items-center justify-between rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-800 hover:border-zinc-300 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-200 dark:hover:border-zinc-700 transition-colors"
+          >
+            <span>Quick Resume &amp; Links</span>
+            <svg class="h-3.5 w-3.5 transition-transform duration-150" :class="quickMenuOpen ? 'rotate-180' : ''" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+
+          <div
+            x-show="quickMenuOpen"
+            x-cloak
+            x-transition:enter="transition ease-out duration-120"
+            x-transition:enter-start="opacity-0 scale-95"
+            x-transition:enter-end="opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-100"
+            x-transition:leave-start="opacity-100 scale-100"
+            x-transition:leave-end="opacity-0 scale-95"
+            role="menu"
+            aria-label="Resume actions"
+            class="absolute bottom-full left-0 mb-2 w-full origin-bottom rounded-xl border border-zinc-200 bg-white p-1.5 shadow-xl dark:border-zinc-800 dark:bg-[#11141A]"
+          >
+            <a
+              :href="cvViewUrl"
+              href="/assets/files/my-cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="menuitem"
+              @click="quickMenuOpen = false"
+              class="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800/70"
+            >
+              <span>View CV in Tab</span>
+              <span class="font-mono text-[10px] text-zinc-400">PDF</span>
+            </a>
+            <a
+              :href="cvDownloadUrl"
+              href="/assets/files/my-cv.pdf"
+              :download="config.cv.downloadFilename"
+              download="Shubash-Kumar-Biswas-CV.pdf"
+              role="menuitem"
+              @click="quickMenuOpen = false"
+              class="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800/70"
+            >
+              <span>Download CV</span>
+              <span class="font-mono text-[10px] text-emerald-600 dark:text-emerald-400">SAVE</span>
+            </a>
+            <a
+              :href="config.behanceUrl"
+              href="https://www.behance.net/shubash"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="menuitem"
+              @click="quickMenuOpen = false"
+              class="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800/70"
+            >
+              <span>Behance Portfolio</span>
+              <span class="font-mono text-[10px] text-zinc-400">BE</span>
+            </a>
+            <a
+              :href="config.linkedinUrl"
+              href="https://www.linkedin.com/in/designershubash/"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="menuitem"
+              @click="quickMenuOpen = false"
+              class="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800/70"
+            >
+              <span>LinkedIn Profile</span>
+              <span class="font-mono text-[10px] text-zinc-400">IN</span>
+            </a>
+            <a
+              :href="config.portfolioExternalUrl"
+              href="https://1drv.ms/b/s!ArGt9IbicJ5HiIpu4t0OjMDWZTUukQ?e=zI70Ne"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="menuitem"
+              @click="quickMenuOpen = false"
+              class="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800/70"
+            >
+              <span>2024 Portfolio PDF</span>
+              <span class="font-mono text-[10px] text-zinc-400">1DRV</span>
+            </a>
+            <button
+              type="button"
+              role="menuitem"
+              @click="copyToClipboard(config.email, 'Email address'); quickMenuOpen = false"
+              class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800/70"
+            >
+              <span>Copy Email</span>
+              <span class="font-mono text-[10px] text-zinc-400">CLIP</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <a
+            :href="cvViewUrl"
+            href="/assets/files/my-cv.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center rounded-lg border border-zinc-300 bg-white px-2.5 py-2 text-xs font-semibold text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors"
+          >View CV</a>
+          <a
+            :href="cvDownloadUrl"
+            href="/assets/files/my-cv.pdf"
+            :download="config.cv.downloadFilename"
+            download="Shubash-Kumar-Biswas-CV.pdf"
+            class="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-2.5 py-2 text-xs font-semibold text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 transition-colors"
+          >Download</a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-1 font-mono text-[11px] text-zinc-500">
+          <a href="https://www.behance.net/shubash" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white">Behance</a>
+          <a href="https://www.linkedin.com/in/designershubash/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white">LinkedIn</a>
+          <a href="https://www.instagram.com/_shubash_/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white">Instagram</a>
+          <a href="https://www.facebook.com/ShubashKrBiswas" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white">Facebook</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Right Canvas -->
+    <div class="min-w-0 flex flex-col">
+      <main id="main-content" class="flex-1">
+        <!-- 00 / Hero Bento Matrix -->
+        <section id="hero" class="relative overflow-hidden border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <div class="pointer-events-none absolute inset-0 bg-grid-pattern [mask-image:radial-gradient(ellipse_90%_75%_at_60%_20%,#000_50%,transparent_100%)]" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute -top-24 right-1/4 h-72 w-[36rem] rounded-full bg-emerald-500/10 blur-3xl animate-subtle-pulse" aria-hidden="true"></div>
+
+          <div class="relative grid grid-cols-1 gap-px bg-zinc-200/80 dark:bg-zinc-800/80 xl:grid-cols-12">
+            <div class="bg-zinc-50/90 px-6 py-14 sm:px-10 sm:py-16 xl:col-span-8 xl:px-12 xl:py-20 dark:bg-[#0B0D10]/90">
+              <div class="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 font-mono text-[11px] font-medium text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">
+                <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                <span>00 / FASHION &amp; TEXTILE DESIGNER · 3D GARMENT SPECIALIST</span>
+              </div>
+
+              <h1 class="mt-6 text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl xl:text-6xl 2xl:text-[4.25rem] 2xl:leading-[1.04] dark:text-white">
+                Shubash Kumar Biswas<br>
+                <span class="text-zinc-500 dark:text-zinc-400">Heritage craft meets 3D fashion.</span>
+              </h1>
+
+              <p class="mt-6 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
+                Master’s in Design (Fashion &amp; Textiles) from <strong class="font-semibold text-zinc-900 dark:text-zinc-100">Amity University</strong> and Bachelor’s from <strong class="font-semibold text-zinc-900 dark:text-zinc-100">LPU, Punjab</strong>. Combining garment craftsmanship and hand-weaving heritage with <strong class="font-semibold text-zinc-900 dark:text-zinc-100">CLO3D</strong>, <strong class="font-semibold text-zinc-900 dark:text-zinc-100">Blender</strong>, <strong class="font-semibold text-zinc-900 dark:text-zinc-100">Substance Suite</strong>, and <strong class="font-semibold text-zinc-900 dark:text-zinc-100">Adobe Creative Suite</strong>.
+              </p>
+
+              <div class="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href="/projects/"
+                  class="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white transition-colors"
+                >
+                  <span>Explore Projects</span>
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </a>
+
+                <a
+                  :href="cvViewUrl"
+                  href="/assets/files/my-cv.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Shubash Kumar Biswas CV in a new browser tab"
+                  class="inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-[#11141A] dark:text-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                >
+                  <span>View CV</span>
+                </a>
+
+                <a
+                  :href="cvDownloadUrl"
+                  href="/assets/files/my-cv.pdf"
+                  :download="config.cv.downloadFilename"
+                  download="Shubash-Kumar-Biswas-CV.pdf"
+                  aria-label="Download Shubash Kumar Biswas CV as PDF"
+                  class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 transition-colors"
+                >
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                  </svg>
+                  <span>Download CV</span>
+                </a>
+
+                <button
+                  type="button"
+                  @click="copyToClipboard(config.email, 'Email address')"
+                  class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2.5 font-mono text-xs text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors"
+                >
+                  <span x-text="copiedText === config.email ? 'Copied: ' + config.email : config.email">shubashkumar@live.com</span>
+                </button>
+              </div>
+
+              <!-- Live Works & Social Links Strip -->
+              <div class="mt-7 flex flex-wrap items-center gap-2 text-xs font-mono">
+                <a href="https://turnto.tech/" target="_blank" rel="noopener noreferrer" class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300">turnto.tech ↗</a>
+                <a href="https://suisuto.com/" target="_blank" rel="noopener noreferrer" class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300">suisuto.com ↗</a>
+                <a href="https://scholarsjournal.net/" target="_blank" rel="noopener noreferrer" class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300">scholarsjournal.net ↗</a>
+                <a href="https://www.behance.net/shubash" target="_blank" rel="noopener noreferrer" class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-zinc-700 hover:border-zinc-300 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">Behance ↗</a>
+                <a href="https://www.linkedin.com/in/designershubash/" target="_blank" rel="noopener noreferrer" class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-zinc-700 hover:border-zinc-300 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">LinkedIn ↗</a>
+                <a href="https://www.instagram.com/_shubash_/" target="_blank" rel="noopener noreferrer" class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-zinc-700 hover:border-zinc-300 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">Instagram ↗</a>
+                <a href="https://www.facebook.com/ShubashKrBiswas" target="_blank" rel="noopener noreferrer" class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-zinc-700 hover:border-zinc-300 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">Facebook ↗</a>
+              </div>
+            </div>
+
+            <div class="flex flex-col justify-between bg-white/90 p-6 sm:p-8 xl:col-span-4 dark:bg-[#0E1116]/95">
+              <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                <span>DESIGNER.PROFILE</span>
+                <span class="text-emerald-600 dark:text-emerald-400">BANGLADESH · BD</span>
+              </div>
+
+              <div class="my-6 flex justify-center">
+                <img
+                  src="/assets/images/profile.jpg"
+                  alt="Studio portrait of Shubash Kumar Biswas"
+                  width="600"
+                  height="600"
+                  fetchpriority="high"
+                  class="aspect-square w-full max-w-[260px] rounded-2xl border border-zinc-200 bg-white object-cover object-top dark:border-zinc-800"
+                >
+              </div>
+
+              <dl class="grid grid-cols-2 gap-3 border-t border-zinc-200 pt-4 font-mono text-xs dark:border-zinc-800">
+                <div>
+                  <dt class="text-[10px] uppercase text-zinc-500">Highest Degree</dt>
+                  <dd class="mt-0.5 font-medium text-zinc-900 dark:text-zinc-200">M.Des · Amity Univ.</dd>
+                </div>
+                <div>
+                  <dt class="text-[10px] uppercase text-zinc-500">Core Specialty</dt>
+                  <dd class="mt-0.5 font-medium text-emerald-600 dark:text-emerald-400">CLO3D &amp; Textiles</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <dl class="grid grid-cols-2 gap-px border-t border-zinc-200/80 bg-zinc-200/80 sm:grid-cols-4 dark:border-zinc-800/80 dark:bg-zinc-800/80">
+            <div class="bg-zinc-50 px-6 py-4 sm:px-8 dark:bg-[#0B0D10]">
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Academic Path</dt>
+              <dd class="mt-1 text-base font-semibold text-zinc-950 dark:text-white">M.Des · B.Des · Diploma</dd>
+            </div>
+            <div class="bg-zinc-50 px-6 py-4 sm:px-8 dark:bg-[#0B0D10]">
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Runway Showcase</dt>
+              <dd class="mt-1 text-base font-semibold text-emerald-600 dark:text-emerald-400">Delhi Times Fashion Week</dd>
+            </div>
+            <div class="bg-zinc-50 px-6 py-4 sm:px-8 dark:bg-[#0B0D10]">
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">3D &amp; Creative Stack</dt>
+              <dd class="mt-1 text-base font-semibold text-zinc-950 dark:text-white">CLO3D · Blender · Adobe</dd>
+            </div>
+            <div class="bg-zinc-50 px-6 py-4 sm:px-8 dark:bg-[#0B0D10]">
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Languages</dt>
+              <dd class="mt-1 text-base font-semibold text-zinc-950 dark:text-white">Bengali · English · Hindi</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- 01 / Executive Summary & Leadership -->
+        <section class="border-b border-zinc-200/80 px-6 py-14 sm:px-10 xl:px-12 dark:border-zinc-800/80">
+          <div data-reveal="hidden" class="grid gap-10 xl:grid-cols-12">
+            <div class="xl:col-span-4">
+              <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">01 / About &amp; Leadership</p>
+              <h2 class="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl dark:text-white">
+                Blending heritage textiles with modern 3D design.
+              </h2>
+              <dl class="mt-5 space-y-2 border-t border-zinc-200 pt-4 font-mono text-xs text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+                <div class="flex justify-between gap-2">
+                  <dt class="text-zinc-500">NATIONALITY</dt>
+                  <dd class="text-zinc-900 dark:text-zinc-200">Bangladeshi</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-zinc-500">DATE OF BIRTH</dt>
+                  <dd class="text-zinc-900 dark:text-zinc-200">17 / 09 / 1993</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-zinc-500">LANGUAGES</dt>
+                  <dd class="text-zinc-900 dark:text-zinc-200">Bengali · English · Hindi (Speaking)</dd>
+                </div>
+              </dl>
+              <a href="/about/" class="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-emerald-600 hover:text-emerald-500 dark:text-emerald-400">
+                <span>Full Profile &amp; Bio</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="xl:col-span-4 space-y-4 text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-300">
+              <p>
+                I am a fashion and textile designer with a Master’s in Design (Fashion and Textiles) from <strong class="font-semibold text-zinc-950 dark:text-white">Amity University, Noida</strong>, and a Bachelor’s in Fashion Design from <strong class="font-semibold text-zinc-950 dark:text-white">Lovely Professional University, Punjab</strong>.
+              </p>
+              <p class="text-zinc-600 dark:text-zinc-400">
+                My experience spans merchandiser and assistant designer trainings in garment manufacturing units and design studios across India and Bangladesh—leading teams for <strong class="font-medium text-zinc-800 dark:text-zinc-200">Delhi Times Fashion Week</strong>, documenting traditional hand-weaving, and conducting public workshops on <strong class="font-medium text-zinc-800 dark:text-zinc-200">CLO3D</strong>.
+              </p>
+            </div>
+
+            <div class="xl:col-span-4 grid gap-3">
+              <div class="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#11141A]">
+                <div class="flex items-center justify-between font-mono text-xs text-emerald-600 dark:text-emerald-400">
+                  <span>FREELANCE 3D DESIGNER</span><span>[ORG-01]</span>
+                </div>
+                <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">Technical digital design and garment prototyping in CLO3D for fashion technology workflows.</p>
+              </div>
+              <div class="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#11141A]">
+                <div class="flex items-center justify-between font-mono text-xs text-emerald-600 dark:text-emerald-400">
+                  <span>TEAM LEADER OF COLLECTION</span><span>[ORG-02]</span>
+                </div>
+                <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">Planning and executing design strategy, product vision, and final runway garment alignment.</p>
+              </div>
+              <div class="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#11141A]">
+                <div class="flex items-center justify-between font-mono text-xs text-emerald-600 dark:text-emerald-400">
+                  <span>PUBLIC CLO3D WORKSHOPS</span><span>[ORG-03]</span>
+                </div>
+                <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">3D garment renderings and animations for presentations, marketing, and e-commerce.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 / Core Competencies & Software Matrix -->
+        <section class="border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <div data-reveal="hidden" class="flex flex-col gap-3 border-b border-zinc-200/80 px-6 py-8 sm:flex-row sm:items-end sm:justify-between sm:px-10 xl:px-12 dark:border-zinc-800/80">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">02 / Core Skills &amp; Software</p>
+              <h2 class="mt-1.5 text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl dark:text-white">
+                3D garment tools, creative suite &amp; production.
+              </h2>
+            </div>
+            <a href="/skills/" class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-emerald-600 hover:text-emerald-500 dark:text-emerald-400">
+              <span>Full Skills &amp; Language Breakdown</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div data-reveal="hidden" class="grid gap-px bg-zinc-200/80 sm:grid-cols-2 xl:grid-cols-4 dark:bg-zinc-800/80">
+            <div class="bg-zinc-50 p-6 sm:p-7 dark:bg-[#0B0D10]">
+              <h3 class="text-sm font-semibold text-zinc-950 dark:text-white">3D &amp; Digital Fashion</h3>
+              <ul class="mt-4 flex flex-wrap gap-1.5">
+                <li class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">CLO 3D</li>
+                <li class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">Blender</li>
+                <li class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">Substance Suite</li>
+                <li class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">3D Prototyping</li>
+              </ul>
+            </div>
+            <div class="bg-zinc-50 p-6 sm:p-7 dark:bg-[#0B0D10]">
+              <h3 class="text-sm font-semibold text-zinc-950 dark:text-white">Creative Suite &amp; AI</h3>
+              <ul class="mt-4 flex flex-wrap gap-1.5">
+                <li class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">Adobe Photoshop</li>
+                <li class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">Illustrator</li>
+                <li class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">AI Tools</li>
+                <li class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">Flat Sketching</li>
+              </ul>
+            </div>
+            <div class="bg-zinc-50 p-6 sm:p-7 dark:bg-[#0B0D10]">
+              <h3 class="text-sm font-semibold text-zinc-950 dark:text-white">Textile &amp; Manufacturing</h3>
+              <ul class="mt-4 flex flex-wrap gap-1.5">
+                <li class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">Embroidery</li>
+                <li class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">Hand-Weaving</li>
+                <li class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">Knitting &amp; Dyeing</li>
+                <li class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">Merchandising</li>
+              </ul>
+            </div>
+            <div class="bg-zinc-50 p-6 sm:p-7 dark:bg-[#0B0D10]">
+              <h3 class="text-sm font-semibold text-zinc-950 dark:text-white">Languages &amp; Office</h3>
+              <ul class="mt-4 flex flex-wrap gap-1.5">
+                <li class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">Bengali (Native)</li>
+                <li class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">English</li>
+                <li class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">Hindi (Speaking)</li>
+                <li class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#11141A] dark:text-zinc-300">MS Office</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 / Featured Projects & Live Platforms -->
+        <section class="border-b border-zinc-200/80 px-6 py-14 sm:px-10 xl:px-12 dark:border-zinc-800/80">
+          <div data-reveal="hidden" class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">03 / Selected Work &amp; Collections</p>
+              <h2 class="mt-1.5 text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl dark:text-white">
+                3D fashion, runway capsules &amp; live platforms.
+              </h2>
+            </div>
+            <a href="/projects/" class="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white transition-colors">
+              <span>View All 9 Projects &amp; Filter</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div data-reveal="hidden" class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            <article class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-[#11141A] dark:hover:border-zinc-700">
+              <a href="/projects/sukku-skullstudios/" class="block overflow-hidden border-b border-zinc-200 bg-zinc-950 dark:border-zinc-800">
+                <img
+                  src="/assets/images/project-sukku.jpg"
+                  alt="SUKKU Skullstudios 3D cyber-garment render and woven label close-up"
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
+                >
+              </a>
+              <div class="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                    <span class="uppercase tracking-wider text-emerald-600 dark:text-emerald-400">3D &amp; Design</span>
+                    <span class="text-zinc-500">2023</span>
+                  </div>
+                  <h3 class="mt-2 text-lg font-semibold text-zinc-950 dark:text-white">
+                    <a href="/projects/sukku-skullstudios/" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">SUKKU × Skullstudios — 3D Cyber-Garment &amp; Showroom</a>
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">Futuristic 3D garment prototyping, cybernetic piping &amp; studded shoulder construction, and virtual glass-cube showroom visualization for Skullstudios.</p>
+                </div>
+                <div class="mt-5 flex items-center justify-between border-t border-zinc-200 pt-3.5 text-xs font-medium dark:border-zinc-800">
+                  <a href="/projects/sukku-skullstudios/" class="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:text-emerald-600 dark:text-emerald-400">
+                    <span>Open Case Study</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a href="https://drive.google.com/file/d/1u7UeZoAM3VdZY3-KqqwjEyEtvp03WvXS/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="font-mono text-zinc-500 hover:text-zinc-900 dark:hover:text-white">
+                    M.Des Portfolio PDF ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-[#11141A] dark:hover:border-zinc-700">
+              <a href="/projects/ss24-streetwear-lineup/" class="block overflow-hidden border-b border-zinc-200 bg-zinc-950 dark:border-zinc-800">
+                <img
+                  src="/assets/images/project-streetwear.jpg"
+                  alt="Six-look SS24 digital streetwear lineup rendered in CLO3D"
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
+                >
+              </a>
+              <div class="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                    <span class="uppercase tracking-wider text-emerald-600 dark:text-emerald-400">3D &amp; Design</span>
+                    <span class="text-zinc-500">2023</span>
+                  </div>
+                  <h3 class="mt-2 text-lg font-semibold text-zinc-950 dark:text-white">
+                    <a href="/projects/ss24-streetwear-lineup/" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">SS24 Utility Streetwear — 6-Look CLO3D Collection</a>
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">Complete 6-avatar digital streetwear and techwear lineup featuring Style SS-ADL-SS27 Utility Hoodie Jacket &amp; Cargo Jogger with front/back flat technical sketches.</p>
+                </div>
+                <div class="mt-5 flex items-center justify-between border-t border-zinc-200 pt-3.5 text-xs font-medium dark:border-zinc-800">
+                  <a href="/projects/ss24-streetwear-lineup/" class="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:text-emerald-600 dark:text-emerald-400">
+                    <span>Open Case Study</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a href="https://www.behance.net/gallery/156666479/Fashion-Design-Portfolio" target="_blank" rel="noopener noreferrer" class="font-mono text-zinc-500 hover:text-zinc-900 dark:hover:text-white">
+                    Behance Gallery ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-[#11141A] dark:hover:border-zinc-700">
+              <a href="/projects/kumbh-mela-confluence/" class="block overflow-hidden border-b border-zinc-200 bg-zinc-950 dark:border-zinc-800">
+                <img
+                  src="/assets/images/project-kumbh-mela.jpg"
+                  alt="Kumbh Mela Clash of the Confluence garment shoot and fashion illustration"
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
+                >
+              </a>
+              <div class="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                    <span class="uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Collections &amp; Craft</span>
+                    <span class="text-zinc-500">2019</span>
+                  </div>
+                  <h3 class="mt-2 text-lg font-semibold text-zinc-950 dark:text-white">
+                    <a href="/projects/kumbh-mela-confluence/" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Clash of the Confluence — Kumbh Mela Collection</a>
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">Conceptual menswear and womenswear collection inspired by the Kumbh Mela (Garment 3 &amp; full Pantone palette: Blazing Yellow, Freesia, Persimmon Orange, Black Beauty).</p>
+                </div>
+                <div class="mt-5 flex items-center justify-between border-t border-zinc-200 pt-3.5 text-xs font-medium dark:border-zinc-800">
+                  <a href="/projects/kumbh-mela-confluence/" class="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:text-emerald-600 dark:text-emerald-400">
+                    <span>Open Case Study</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a href="https://www.behance.net/gallery/78154977/KUMBH-MELA" target="_blank" rel="noopener noreferrer" class="font-mono text-zinc-500 hover:text-zinc-900 dark:hover:text-white">
+                    View KUMBH-MELA ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-[#11141A] dark:hover:border-zinc-700">
+              <a href="/projects/clouds-of-black-romance/" class="block overflow-hidden border-b border-zinc-200 bg-zinc-950 dark:border-zinc-800">
+                <img
+                  src="/assets/images/project-black-romance.jpg"
+                  alt="Clouds of Black Romance CLO3D dress render beside physical dress-form drape"
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
+                >
+              </a>
+              <div class="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                    <span class="uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Collections &amp; Craft</span>
+                    <span class="text-zinc-500">2023</span>
+                  </div>
+                  <h3 class="mt-2 text-lg font-semibold text-zinc-950 dark:text-white">
+                    <a href="/projects/clouds-of-black-romance/" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Clouds of Black Romance — 3D to Physical Drape</a>
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">Ready-to-wear collection featuring asymmetrical ruffled wrap dresses, moving from concept moodboards and flat technical sketches to CLO3D and physical dress-form draping.</p>
+                </div>
+                <div class="mt-5 flex items-center justify-between border-t border-zinc-200 pt-3.5 text-xs font-medium dark:border-zinc-800">
+                  <a href="/projects/clouds-of-black-romance/" class="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:text-emerald-600 dark:text-emerald-400">
+                    <span>Open Case Study</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a href="https://drive.google.com/file/d/1u7UeZoAM3VdZY3-KqqwjEyEtvp03WvXS/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="font-mono text-zinc-500 hover:text-zinc-900 dark:hover:text-white">
+                    M.Des Portfolio PDF ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-[#11141A] dark:hover:border-zinc-700">
+              <a href="/projects/rupokar-turnto-tech/" class="block overflow-hidden border-b border-zinc-200 bg-zinc-950 dark:border-zinc-800">
+                <img
+                  src="/assets/images/project-turnto.svg"
+                  alt="Rupokar Technologies Multi-SaaS Cloud Platform preview"
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
+                >
+              </a>
+              <div class="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                    <span class="uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Digital &amp; Web</span>
+                    <span class="text-zinc-500">Live</span>
+                  </div>
+                  <h3 class="mt-2 text-lg font-semibold text-zinc-950 dark:text-white">
+                    <a href="/projects/rupokar-turnto-tech/" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Rupokar Technologies — Multi-SaaS Cloud Platform</a>
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">Enterprise multi-SaaS cloud platform (turnto.tech) built for Jewelers, Goldsmith Karigars, Fashion Boutique Studios, and Festival Event Committees across Bangladesh, South Asia, GCC, and global markets.</p>
+                </div>
+                <div class="mt-5 flex items-center justify-between border-t border-zinc-200 pt-3.5 text-xs font-medium dark:border-zinc-800">
+                  <a href="/projects/rupokar-turnto-tech/" class="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:text-emerald-600 dark:text-emerald-400">
+                    <span>Open Case Study</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a href="https://turnto.tech/" target="_blank" rel="noopener noreferrer" class="font-mono text-zinc-500 hover:text-zinc-900 dark:hover:text-white">
+                    Visit turnto.tech ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-[#11141A] dark:hover:border-zinc-700">
+              <a href="/projects/sui-suto-bangladesh/" class="block overflow-hidden border-b border-zinc-200 bg-zinc-950 dark:border-zinc-800">
+                <img
+                  src="/assets/images/project-gridui.svg"
+                  alt="Sui Suto Bangladesh fashion and textile brand preview"
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
+                >
+              </a>
+              <div class="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                    <span class="uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Digital &amp; Web</span>
+                    <span class="text-zinc-500">Live</span>
+                  </div>
+                  <h3 class="mt-2 text-lg font-semibold text-zinc-950 dark:text-white">
+                    <a href="/projects/sui-suto-bangladesh/" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Sui Suto Bangladesh</a>
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">Brand and digital storefront for Sui Suto Bangladesh (suisuto.com), celebrating contemporary fashion paired with needle-and-thread textile heritage.</p>
+                </div>
+                <div class="mt-5 flex items-center justify-between border-t border-zinc-200 pt-3.5 text-xs font-medium dark:border-zinc-800">
+                  <a href="/projects/sui-suto-bangladesh/" class="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:text-emerald-600 dark:text-emerald-400">
+                    <span>Open Case Study</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a href="https://suisuto.com/" target="_blank" rel="noopener noreferrer" class="font-mono text-zinc-500 hover:text-zinc-900 dark:hover:text-white">
+                    Visit suisuto.com ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 04 / Work Experience & 05 / Education Snapshot -->
+        <div class="grid gap-px border-b border-zinc-200/80 bg-zinc-200/80 xl:grid-cols-12 dark:border-zinc-800/80 dark:bg-zinc-800/80">
+          <!-- Work Experience -->
+          <section class="bg-zinc-50 p-6 sm:p-10 xl:col-span-6 xl:p-12 dark:bg-[#0B0D10]">
+            <div data-reveal="hidden">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">04 / Work Experience</p>
+                <a href="/experience/" class="font-mono text-xs text-emerald-600 hover:underline dark:text-emerald-400">Full Details →</a>
+              </div>
+              <h2 class="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-white">Industry &amp; Studio Experience</h2>
+
+              <ol class="mt-6 space-y-3">
+                <li class="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#11141A]">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm font-semibold text-zinc-950 dark:text-white">Industrial Training · RR Design Studio</h3>
+                    <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">06/2022 – 07/2022</span>
+                  </div>
+                  <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">Itanagar, India — Collaborated on design techniques and a fashion-show capsule collection.</p>
+                </li>
+                <li class="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#11141A]">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm font-semibold text-zinc-950 dark:text-white">Design Collection · LPU (Delhi Times Fashion Week)</h3>
+                    <span class="font-mono text-[11px] text-zinc-500">01/2019 – 05/2019</span>
+                  </div>
+                  <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">Punjab, India — Completed 6 ensembles and embroidery ideations for Delhi Times Fashion Week.</p>
+                </li>
+                <li class="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#11141A]">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm font-semibold text-zinc-950 dark:text-white">Industrial Training · Shakti Hosiery Works</h3>
+                    <span class="font-mono text-[11px] text-zinc-500">05/2017 – 07/2017</span>
+                  </div>
+                  <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">Gurgaon, India — Knitting, dyeing, inspection, cutting, and production operations.</p>
+                </li>
+                <li class="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#11141A]">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm font-semibold text-zinc-950 dark:text-white">Craft Documentation · Akaa Creations</h3>
+                    <span class="font-mono text-[11px] text-zinc-500">12/2016 – 01/2017</span>
+                  </div>
+                  <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">Itanagar, India — Traditional hand-weaving techniques documentation.</p>
+                </li>
+                <li class="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#11141A]">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm font-semibold text-zinc-950 dark:text-white">Industrial Training · Cotton Club BD Limited</h3>
+                    <span class="font-mono text-[11px] text-zinc-500">05/2013 – 08/2013</span>
+                  </div>
+                  <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">Dhaka, Bangladesh — End-to-end garment manufacturing unit operations; plus 2018 Graduating Show Coordinator.</p>
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- Education -->
+          <section class="bg-zinc-50 p-6 sm:p-10 xl:col-span-6 xl:p-12 dark:bg-[#0B0D10]">
+            <div data-reveal="hidden">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">05 / Education &amp; Credentials</p>
+                <a href="/education/" class="font-mono text-xs text-emerald-600 hover:underline dark:text-emerald-400">Full Details →</a>
+              </div>
+              <h2 class="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-white">Academic Background</h2>
+
+              <div class="mt-6 space-y-3">
+                <div class="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#11141A]">
+                  <div class="flex items-center justify-between font-mono text-xs">
+                    <span class="text-emerald-600 dark:text-emerald-400">2021 – 2023</span>
+                    <span class="text-zinc-500">CGPA 7.21</span>
+                  </div>
+                  <h3 class="mt-1 text-sm font-semibold text-zinc-950 dark:text-white">Masters in Design (Fashion and Textiles)</h3>
+                  <p class="text-xs text-zinc-600 dark:text-zinc-400">Amity University, Noida · India</p>
+                </div>
+
+                <div class="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#11141A]">
+                  <div class="flex items-center justify-between font-mono text-xs">
+                    <span class="text-zinc-500">2016 – 2019</span>
+                    <span class="text-zinc-500">CGPA 6.99</span>
+                  </div>
+                  <h3 class="mt-1 text-sm font-semibold text-zinc-950 dark:text-white">Bachelors in Design</h3>
+                  <p class="text-xs text-zinc-600 dark:text-zinc-400">Lovely Professional University · Punjab, India</p>
+                </div>
+
+                <div class="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#11141A]">
+                  <div class="flex items-center justify-between font-mono text-xs">
+                    <span class="text-zinc-500">2009 – 2013</span>
+                    <span class="text-zinc-500">CGPA 3.28</span>
+                  </div>
+                  <h3 class="mt-1 text-sm font-semibold text-zinc-950 dark:text-white">Diploma in Textile</h3>
+                  <p class="text-xs text-zinc-600 dark:text-zinc-400">City Polytechnic Institute · Khulna, Bangladesh</p>
+                </div>
+
+                <div class="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#11141A]">
+                  <div class="flex items-center justify-between font-mono text-xs">
+                    <span class="text-zinc-500">2008 – 2009</span>
+                    <span class="text-zinc-500">GPA 3.56</span>
+                  </div>
+                  <h3 class="mt-1 text-sm font-semibold text-zinc-950 dark:text-white">Secondary School Certificate · Maheshpur High School</h3>
+                  <p class="text-xs text-zinc-600 dark:text-zinc-400">Languages: Bengali (Mother tongue) · English · Hindi (Speaking)</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 06 / CV & 07 / Direct Recruitment Contact Band -->
+        <section class="bg-zinc-100/70 px-6 py-14 sm:px-10 xl:px-12 dark:bg-[#0E1116]">
+          <div data-reveal="hidden" class="grid gap-8 xl:grid-cols-12">
+            <!-- CV Card -->
+            <div class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 xl:col-span-6 dark:border-zinc-800 dark:bg-[#11141A]">
+              <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">06 / Curriculum Vitae</p>
+              <h2 class="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-white">View or download my CV.</h2>
+              <p class="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                Complete academic and industry summary in PDF format—ready for instant browser preview or offline recruitment review.
+              </p>
+
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a
+                  :href="cvViewUrl"
+                  href="/assets/files/my-cv.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-zinc-50 px-4 py-2.5 text-sm font-semibold text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                >
+                  <span>View CV ↗</span>
+                </a>
+                <a
+                  :href="cvDownloadUrl"
+                  href="/assets/files/my-cv.pdf"
+                  :download="config.cv.downloadFilename"
+                  download="Shubash-Kumar-Biswas-CV.pdf"
+                  class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 transition-colors"
+                >
+                  <span>Download CV (.PDF)</span>
+                </a>
+                <a
+                  href="/cv/"
+                  class="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 px-4 py-2.5 font-mono text-xs text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors"
+                >
+                  <span>Inline Viewer →</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Direct Recruitment Contact Card -->
+            <div class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 xl:col-span-6 dark:border-zinc-800 dark:bg-[#11141A]">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">07 / Direct Contact</p>
+                <a href="/contact/" class="font-mono text-xs text-emerald-600 hover:underline dark:text-emerald-400">All Channels →</a>
+              </div>
+              <h2 class="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-white">Ready to connect.</h2>
+
+              <dl class="mt-5 grid gap-3 sm:grid-cols-2 font-mono text-xs">
+                <div class="rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900">
+                  <dt class="text-[10px] uppercase text-zinc-500">Email</dt>
+                  <dd class="mt-1">
+                    <a href="mailto:shubashkumar@live.com" class="text-zinc-900 hover:text-emerald-600 dark:text-zinc-200 dark:hover:text-emerald-400">shubashkumar@live.com</a>
+                  </dd>
+                </div>
+                <div class="rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900">
+                  <dt class="text-[10px] uppercase text-zinc-500">Phone / WhatsApp</dt>
+                  <dd class="mt-1">
+                    <a href="https://wa.me/8801308058580" target="_blank" rel="noopener noreferrer" class="text-emerald-600 hover:underline dark:text-emerald-400">(+880) 1308058580 ↗</a>
+                  </dd>
+                </div>
+                <div class="rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900">
+                  <dt class="text-[10px] uppercase text-zinc-500">LinkedIn &amp; Behance</dt>
+                  <dd class="mt-1 flex gap-3">
+                    <a href="https://www.linkedin.com/in/designershubash/" target="_blank" rel="noopener noreferrer" class="text-zinc-900 hover:text-emerald-600 dark:text-zinc-200">LinkedIn ↗</a>
+                    <a href="https://www.behance.net/shubash" target="_blank" rel="noopener noreferrer" class="text-zinc-900 hover:text-emerald-600 dark:text-zinc-200">Behance ↗</a>
+                  </dd>
+                </div>
+                <div class="rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900">
+                  <dt class="text-[10px] uppercase text-zinc-500">Location</dt>
+                  <dd class="mt-1 text-zinc-900 dark:text-zinc-200">Jhenaidah, Bangladesh</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="border-t border-zinc-200/80 bg-zinc-100/60 px-6 py-8 sm:px-10 xl:px-12 dark:border-zinc-800/80 dark:bg-[#090B0E]">
+        <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400">
+            &copy; 2026 Shubash Kumar Biswas · shubash.online
+          </p>
+
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-4 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <a href="/" class="hover:text-zinc-950 dark:hover:text-white">Overview</a>
+            <a href="/about/" class="hover:text-zinc-950 dark:hover:text-white">About</a>
+            <a href="/skills/" class="hover:text-zinc-950 dark:hover:text-white">Skills</a>
+            <a href="/projects/" class="hover:text-zinc-950 dark:hover:text-white">Projects</a>
+            <a href="/experience/" class="hover:text-zinc-950 dark:hover:text-white">Experience</a>
+            <a href="/education/" class="hover:text-zinc-950 dark:hover:text-white">Education</a>
+            <a href="/cv/" class="hover:text-zinc-950 dark:hover:text-white">CV</a>
+            <a href="/contact/" class="hover:text-zinc-950 dark:hover:text-white">Contact</a>
+            <button
+              type="button"
+              @click="scrollToTop()"
+              class="inline-flex items-center gap-1 font-mono text-emerald-700 hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300"
+            >
+              <span>Top</span>
+              <span aria-hidden="true">↑</span>
+            </button>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Floating Back-to-Top Button -->
+  <button
+    type="button"
+    x-show="showBackToTop"
+    x-cloak
+    x-transition:enter="transition ease-out duration-150"
+    x-transition:enter-start="opacity-0 translate-y-2"
+    x-transition:enter-end="opacity-100 translate-y-0"
+    x-transition:leave="transition ease-in duration-100"
+    x-transition:leave-start="opacity-100 translate-y-0"
+    x-transition:leave-end="opacity-0 translate-y-2"
+    @click="scrollToTop()"
+    aria-label="Back to top"
+    class="fixed right-5 bottom-5 z-30 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white/95 text-zinc-800 shadow-lg backdrop-blur-sm hover:border-emerald-500 hover:text-emerald-600 dark:border-zinc-800 dark:bg-[#11141A]/95 dark:text-zinc-200 dark:hover:border-emerald-500 dark:hover:text-emerald-400 transition-colors"
+  >
+    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+    </svg>
+  </button>
+</body>
+</html>
