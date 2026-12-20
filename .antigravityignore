@@ -1,0 +1,8 @@
+node_modules/
+dist/
+src/css/styles.css
+src/js/alpine.min.js
+package-lock.json
+.env
+.DS_Store
+.git/

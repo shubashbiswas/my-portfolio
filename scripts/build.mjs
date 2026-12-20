@@ -8,8 +8,8 @@ const distDir = resolve(rootDir, "dist");
 rmSync(distDir, { recursive: true, force: true });
 mkdirSync(resolve(distDir, "css"), { recursive: true });
 
-// Copy root HTML, manifest, SEO files, static js/assets, and route folders
-for (const rootFile of ["index.html", "404.html", "sitemap.xml", "robots.txt", "site.webmanifest"]) {
+// Copy root HTML, manifest, SEO files, .htaccess, static js/assets, and route folders
+for (const rootFile of ["index.html", "404.html", "sitemap.xml", "robots.txt", "site.webmanifest", ".htaccess"]) {
   const srcPath = resolve(srcDir, rootFile);
   if (existsSync(srcPath)) {
     cpSync(srcPath, resolve(distDir, rootFile));
